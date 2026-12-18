@@ -9,6 +9,9 @@ sincronizados desde un solo archivo de tiempos.
 | Comercial con locución | `Interfaz_Shure-SM7B_Reel_1080x1920_60fps.mp4` |
 | Versión sin locución | `Interfaz_Shure-SM7B_Reel_SinLocucion_1080x1920_60fps.mp4` |
 | Portada para Reels | `Interfaz_Shure-SM7B_Portada_1080x1920.png` |
+| **Versión Cartoon** con locución | `Interfaz_Shure-SM7B_Cartoon_1080x1920_60fps.mp4` |
+| Versión Cartoon sin locución | `Interfaz_Shure-SM7B_Cartoon_SinLocucion_1080x1920_60fps.mp4` |
+| Portada Cartoon | `Interfaz_Shure-SM7B_Cartoon_Portada_1080x1920.png` |
 
 ## Comandos
 
@@ -18,6 +21,10 @@ npm run dev            # Remotion Studio: comercial, versión sin voz, portada y
 npm run render         # MP4 H.264 + AAC con locución
 npm run render:sinvoz  # MP4 sin locución (música y efectos)
 npm run portada        # portada PNG
+
+npm run render:cartoon         # versión Cartoon con locución
+npm run render:cartoon:sinvoz  # versión Cartoon sin locución
+npm run portada:cartoon        # portada Cartoon
 ```
 
 Equivalente sin scripts:
@@ -44,12 +51,18 @@ src/
     Type.tsx, Captions.tsx, Cardioid.tsx, Atmosphere.tsx
   scenes/             ← S01 Silencio · S02 Revelación · S03 Precisión · S04 Hecho para crear · S05 Hero · S06 Cierre
   Commercial.tsx, Cover.tsx, Root.tsx
+  toon/                ← versión Cartoon (ver abajo)
+    theme.ts, kit.tsx  ← paleta de cómic y piezas reutilizables (viñetas, globos, rotulación, semitono, rayos)
+    scenes/            ← T01 … T06, mismas seis escenas y mismos tiempos
+    Cartoon.tsx        ← comercial y portada Cartoon
 public/
   product/  context/  brand/  fonts/  fx/  audio/
 tools/
   voice/generate_vo.py      ← locución (TTS local)
   audio/build_audio.py      ← música original, diseño sonoro, mezcla y masterización
   assets/prepare_assets.py  ← máscaras de silueta y de luz de contorno, grano
+  assets/toonify.py         ← versión cartoon de las fotos oficiales (public/toon/)
+  audio/build_audio_cartoon.py, audio/toon_instruments.py ← música y efectos de la versión Cartoon
   qc/stills.mjs, qc/sheet.py ← cuadros sueltos y hojas de contacto para revisión
 ```
 
@@ -90,6 +103,25 @@ subtítulos, el texto sincronizado y la mezcla se ajustan solos a la duración r
 Guion: "Antes de que te vean, te escuchan. Cada palabra. Cada detalle. Cada historia. Shure SM7B. El micrófono
 profesional para llevar tus ideas al sonido. Encuéntralo en Interfaz."
 
+## Versión Cartoon
+
+Mismo guion, misma locución, mismos tiempos y mismas reglas de producto, en estilo cómic pop con la paleta de
+Interfaz (rojo, tinta y papel): cuadro de impacto y rayos en cada golpe, viñetas de detalle que entran a ritmo,
+una página de cómic que la cámara recorre con las cuatro fotos de uso, "SM7B" en rotulación con extrusión, el
+precio en etiqueta (sólo con `price.show: true`) y el cierre con el titular en un globo de diálogo.
+
+- **El producto no se redibuja ni se inventa.** `tools/assets/toonify.py` convierte las mismas fotografías
+  oficiales con filtros (tonos planos, línea de tinta, brillos y logotipo tomados de la foto original): mismos
+  píxeles, mismas proporciones. La animación sólo mueve, escala de forma uniforme y balancea el micrófono en el
+  plano de la imagen (como si colgara de su soporte); nunca lo gira en 3D ni muestra caras que no están en las fotos.
+- Composiciones en Studio: carpeta **Cartoon** (`ComercialSM7B-Cartoon`, `ComercialSM7B-Cartoon-SinLocucion`,
+  `Portada-Cartoon` y cada escena por separado). Usan las mismas props de `schema.ts`.
+- Audio: `python tools/audio/build_audio_cartoon.py` (requiere haber generado la locución) escribe
+  `public/audio/cartoon_vo.wav` y `cartoon_novo.wav`. Música original en re mayor a 120 BPM (marimba, bajo
+  saltarín, pizzicato, metales y batería ligera) con efectos de caricatura sincronizados (silbato, "boing",
+  "pop", destellos, golpes); misma mezcla con la voz al frente y el mismo máster de −14 LUFS / −1.2 dBFS.
+- Para regenerar las ilustraciones: `python tools/assets/toonify.py`.
+
 ## Reutilizar el formato con otro producto
 
 1. Copie esta carpeta y reemplace las fotos de `public/product/` (recortes oficiales con transparencia) y
@@ -108,7 +140,10 @@ profesional para llevar tus ideas al sonido. Encuéntralo en Interfaz."
   Interfaz como distribuidor; confirme las condiciones de uso de imágenes de Shure para su canal.
 - **Logotipo de Interfaz:** archivos oficiales de interfaz.com.mx (`/assets/branding/interfaz-logo.png`,
   `/assets/logo.png`), sin redibujar ni recolorear.
-- **Tipografías:** Archivo e IBM Plex Mono (SIL Open Font License, licencias en `public/fonts/`).
-- **Música y efectos:** originales, sintetizados en `tools/audio/`.
+- **Tipografías:** Archivo e IBM Plex Mono (SIL Open Font License, licencias en `public/fonts/`). En la
+  versión Cartoon, Bangers (SIL Open Font License, `public/fonts/Bangers-OFL.txt`).
+- **Música y efectos:** originales, sintetizados en `tools/audio/` (también los de la versión Cartoon).
+- **Ilustraciones Cartoon:** derivadas por filtro de las fotografías oficiales de Shure de arriba
+  (`public/toon/`), sin agregar ni quitar elementos del producto.
 - **Datos técnicos mostrados:** micrófono dinámico, patrón cardioide y respuesta plana/sonido natural, según la
   página del fabricante. No se muestran cifras ni componentes que no aparezcan en las fuentes.

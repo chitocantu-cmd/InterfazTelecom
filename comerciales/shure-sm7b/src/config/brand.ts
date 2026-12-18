@@ -30,6 +30,8 @@ export const BRAND = {
 export const FONTS = {
   display: "Archivo",
   mono: "IBM Plex Mono",
+  /** rotulación de cómic, sólo en la versión Cartoon */
+  comic: "Bangers",
 } as const;
 
 /** Zonas seguras para Reels y TikTok en 1080×1920 (interfaces de la app encima del video). */
