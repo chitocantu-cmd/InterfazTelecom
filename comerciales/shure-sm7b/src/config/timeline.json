@@ -1,0 +1,121 @@
+{
+  "_comment": "Fuente única de tiempos (segundos). La usan el video (Remotion) y el audio (tools/audio/build_audio.py). Rejilla musical: 120 BPM desde 3.0 s.",
+  "fps": 60,
+  "durationSec": 25,
+  "bpm": 120,
+  "gridStartSec": 3.0,
+  "scenes": {
+    "silence": {
+      "from": 0,
+      "to": 3
+    },
+    "reveal": {
+      "from": 3,
+      "to": 6
+    },
+    "precision": {
+      "from": 6,
+      "to": 11
+    },
+    "create": {
+      "from": 11,
+      "to": 17
+    },
+    "hero": {
+      "from": 17,
+      "to": 21
+    },
+    "close": {
+      "from": 21,
+      "to": 25
+    }
+  },
+  "cuts": {
+    "precision": [
+      6.0,
+      7.25,
+      8.5,
+      9.5,
+      10.25
+    ],
+    "create": [
+      11.0,
+      12.5,
+      14.0,
+      15.0
+    ]
+  },
+  "vo": [
+    {
+      "id": "p1",
+      "at": 1.25,
+      "text": "Antes de que te vean...",
+      "caption": false
+    },
+    {
+      "id": "p2",
+      "at": 3.22,
+      "text": "Te escuchan.",
+      "caption": false
+    },
+    {
+      "id": "p3",
+      "at": 6.35,
+      "text": "Cada palabra.",
+      "caption": true
+    },
+    {
+      "id": "p4",
+      "at": 7.85,
+      "text": "Cada detalle.",
+      "caption": true
+    },
+    {
+      "id": "p5",
+      "at": 9.35,
+      "text": "Cada historia.",
+      "caption": true
+    },
+    {
+      "id": "p6",
+      "at": 15.2,
+      "text": "Shure SM7B.",
+      "caption": true
+    },
+    {
+      "id": "p7",
+      "at": 17.55,
+      "text": "El micrófono profesional para llevar tus ideas al sonido.",
+      "caption": true
+    },
+    {
+      "id": "p8",
+      "at": 21.6,
+      "text": "Encuéntralo en Interfaz.",
+      "caption": false
+    }
+  ],
+  "sfx": {
+    "breath": 0.3,
+    "powerOn": 0.95,
+    "preHitSilence": 2.92,
+    "hits": [
+      3.0,
+      11.0,
+      17.0,
+      24.0
+    ],
+    "softHits": [
+      21.0
+    ],
+    "lightSweep": 3.55,
+    "nameTing": 4.45,
+    "mechanical": {
+      "grille": 6.0,
+      "body": 7.25,
+      "xlr": 8.5,
+      "mount": 9.5,
+      "switches": 10.25
+    }
+  }
+}
