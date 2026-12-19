@@ -32,6 +32,8 @@ export const FONTS = {
   mono: "IBM Plex Mono",
   /** rotulación de cómic, sólo en la versión Cartoon */
   comic: "Bangers",
+  /** titulares de papel recortado, sólo en la versión Papel (Fraunces, ejes SOFT/WONK/opsz) */
+  paper: "Fraunces",
 } as const;
 
 /** Zonas seguras para Reels y TikTok en 1080×1920 (interfaces de la app encima del video). */

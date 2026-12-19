@@ -36,7 +36,11 @@
     "portada": "remotion still Portada out/Interfaz_Shure-SM7B_Portada_1080x1920.png",
     "render:cartoon": "remotion render ComercialSM7B-Cartoon out/Interfaz_Shure-SM7B_Cartoon_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
     "render:cartoon:sinvoz": "remotion render ComercialSM7B-Cartoon-SinLocucion out/Interfaz_Shure-SM7B_Cartoon_SinLocucion_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
-    "portada:cartoon": "remotion still Portada-Cartoon out/Interfaz_Shure-SM7B_Cartoon_Portada_1080x1920.png"
+    "portada:cartoon": "remotion still Portada-Cartoon out/Interfaz_Shure-SM7B_Cartoon_Portada_1080x1920.png",
+    "audio:papel": "python tools/audio/build_audio_papel.py",
+    "render:papel": "remotion render ComercialSM7B-Papel out/Interfaz_Shure-SM7B_Papel_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "render:papel:sinvoz": "remotion render ComercialSM7B-Papel-SinLocucion out/Interfaz_Shure-SM7B_Papel_SinLocucion_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "portada:papel": "remotion still Portada-Papel out/Interfaz_Shure-SM7B_Papel_Portada_1080x1920.png"
   },
   "allowScripts": {
     "esbuild": false

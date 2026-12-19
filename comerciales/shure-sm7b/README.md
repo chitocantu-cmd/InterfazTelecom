@@ -12,6 +12,10 @@ sincronizados desde un solo archivo de tiempos.
 | **Versión Cartoon** con locución | `Interfaz_Shure-SM7B_Cartoon_1080x1920_60fps.mp4` |
 | Versión Cartoon sin locución | `Interfaz_Shure-SM7B_Cartoon_SinLocucion_1080x1920_60fps.mp4` |
 | Portada Cartoon | `Interfaz_Shure-SM7B_Cartoon_Portada_1080x1920.png` |
+| **Versión Papel** ("Monterrey te escucha") con locución | `Interfaz_Shure-SM7B_Papel_1080x1920_60fps.mp4` |
+| Versión Papel sin locución | `Interfaz_Shure-SM7B_Papel_SinLocucion_1080x1920_60fps.mp4` |
+| Portada Papel | `Interfaz_Shure-SM7B_Papel_Portada_1080x1920.png` |
+| Casting de voces (elegida y 4 alternativas) | `casting-voces/*.wav` |
 
 ## Comandos
 
@@ -25,6 +29,11 @@ npm run portada        # portada PNG
 npm run render:cartoon         # versión Cartoon con locución
 npm run render:cartoon:sinvoz  # versión Cartoon sin locución
 npm run portada:cartoon        # portada Cartoon
+
+npm run audio:papel            # música, efectos y mezcla de la versión Papel
+npm run render:papel           # versión Papel con locución
+npm run render:papel:sinvoz    # versión Papel sin locución
+npm run portada:papel          # portada Papel
 ```
 
 Equivalente sin scripts:
@@ -55,6 +64,11 @@ src/
     theme.ts, kit.tsx  ← paleta de cómic y piezas reutilizables (viñetas, globos, rotulación, semitono, rayos)
     scenes/            ← T01 … T06, mismas seis escenas y mismos tiempos
     Cartoon.tsx        ← comercial y portada Cartoon
+  papel/               ← versión Papel (ver abajo)
+    theme.ts, kit.tsx  ← paleta, cámara de maqueta con paralaje, papel con textura, listón, letras recortadas, etiquetas
+    city.tsx, people.tsx ← Monterrey de papel (Cerro de la Silla, edificios, tinacos) y personajes originales
+    scenes/            ← P01 … P06
+    Papel.tsx          ← comercial y portada Papel
 public/
   product/  context/  brand/  fonts/  fx/  audio/
 tools/
@@ -63,6 +77,9 @@ tools/
   assets/prepare_assets.py  ← máscaras de silueta y de luz de contorno, grano
   assets/toonify.py         ← versión cartoon de las fotos oficiales (public/toon/)
   audio/build_audio_cartoon.py, audio/toon_instruments.py ← música y efectos de la versión Cartoon
+  assets/papel_assets.py    ← textura de papel y recortes "de collage" de las fotos oficiales (public/papel/)
+  voice/generate_vo_supertonic.py ← locución de la versión Papel (Supertonic 3 local + verificación con Whisper)
+  audio/build_audio_papel.py, audio/papel_instruments.py ← música y efectos de la versión Papel
   qc/stills.mjs, qc/sheet.py ← cuadros sueltos y hojas de contacto para revisión
 ```
 
@@ -122,6 +139,46 @@ precio en etiqueta (sólo con `price.show: true`) y el cierre con el titular en 
   "pop", destellos, golpes); misma mezcla con la voz al frente y el mismo máster de −14 LUFS / −1.2 dBFS.
 - Para regenerar las ilustraciones: `python tools/assets/toonify.py`.
 
+## Versión Papel — "Monterrey te escucha"
+
+Mismo guion y mismos 25 s, con idea, arte, música y voz nuevos. Un diorama de papel recortado fotografiado
+cuadro a cuadro (las piezas se mueven a 12 cuadros por segundo con un leve temblor de mano; la cámara se mueve
+suave a 60 fps, con paralaje entre capas y sombras reales de papel sobre papel):
+
+1. **La ciudad duerme (0–3 s).** Monterrey de noche: luna sobre la silla del Cerro, tinacos, el Faro del
+   Comercio. Se enciende una sola ventana; "Antes de que te vean…" en letras recortadas. La cámara entra.
+2. **Te escuchan (3–6 s).** La creadora habla y su voz sale como un listón de papel rojo Interfaz que entra por
+   la rejilla del SM7B, sale por detrás y se va por la ventana a la ciudad.
+3. **Cada palabra, cada detalle, cada historia (6–11 s).** Recorrido de cerca por el SM7B real (rejilla, soporte,
+   parte trasera) con etiquetas colgadas de hilo rojo: micrófono dinámico, patrón cardioide (con su diagrama
+   polar), sonido natural. Una hoja de papel se rasga hacia la escena siguiente.
+4. **La ciudad crea (11–17 s).** La cámara sube por un edificio: se encienden tres ventanas (cantante, podcast,
+   streamer), cada una con la silueta exacta del SM7B y su rótulo (Tu voz / Tu historia / Tu sonido). De cada
+   ventana sube un listón hasta la azotea, donde un anuncio de cartón se enciende letra por letra: SHURE SM7B.
+5. **SM7B (17–21 s).** El micrófono cuelga de un hilo rojo frente a la luna; los listones de la ciudad entran por
+   su rejilla. "SM7B" recortado, el lema en una tira de papel y la etiqueta de precio (sólo con `price.show`).
+6. **Amanece (21–25 s).** La noche sube como un telón y el sol, rojo Interfaz, sale por la silla del cerro.
+   "Haz que tu voz se escuche." y la tarjeta con el logotipo oficial y los datos de compra.
+
+- **Producto:** las tres fotografías oficiales a resolución completa, recortadas "de revista" con un borde de
+  papel por fuera de su silueta (`tools/assets/papel_assets.py`; los píxeles del producto no se tocan). Sólo se
+  mueven, se escalan de forma uniforme y se balancean en el plano. En las ventanas, la silueta es la misma foto en
+  sombra (nunca se espejea: para la persona que mira a la izquierda se usa la vista de tres cuartos). El brazo
+  articulado y los hilos son accesorios del decorado, no partes del micrófono.
+- **Tipografía:** Fraunces (SIL Open Font License, `public/fonts/Fraunces-OFL.txt`) para las letras recortadas.
+- **Audio** (`npm run audio:papel`): música original en re mayor a 120 BPM con guitarra de nylon, piano
+  eléctrico, caja de música y escobillas; efectos de papel sintetizados (rasgado, roce, etiquetas, letras de
+  cartón), grillos y ciudad de noche, pájaros al amanecer. Misma mezcla y mismo máster (−14 LUFS, −1.2 dBFS).
+- **Voz:** nueva, local y sin nube: Supertonic 3 (Supertone), hablante 6, masculina grave, en español
+  (`tools/voice/generate_vo_supertonic.py`). Se generaron varias tomas por bloque y se conservaron sólo las que
+  Whisper transcribe exactamente igual al guion, eligiendo la de entonación más viva. Código MIT; el modelo
+  tiene licencia **OpenRAIL-M** (permite uso comercial con restricciones de uso responsable). Sigue siendo una
+  voz sintética: para la pauta final se recomienda un locutor profesional (grabe `audio-src/vo-papel/p1…p8.wav`
+  y ejecute `npm run audio:papel`). En `out/casting-voces/` están la voz elegida y cuatro alternativas
+  (dos masculinas y dos femeninas) leyendo el guion completo.
+- Composiciones en Studio: carpeta **Papel** (`ComercialSM7B-Papel`, `ComercialSM7B-Papel-SinLocucion`,
+  `Portada-Papel` y cada escena). Tiempos propios en `src/config/timeline-papel.json`.
+
 ## Reutilizar el formato con otro producto
 
 1. Copie esta carpeta y reemplace las fotos de `public/product/` (recortes oficiales con transparencia) y
@@ -142,7 +199,11 @@ precio en etiqueta (sólo con `price.show: true`) y el cierre con el titular en 
   `/assets/logo.png`), sin redibujar ni recolorear.
 - **Tipografías:** Archivo e IBM Plex Mono (SIL Open Font License, licencias en `public/fonts/`). En la
   versión Cartoon, Bangers (SIL Open Font License, `public/fonts/Bangers-OFL.txt`).
-- **Música y efectos:** originales, sintetizados en `tools/audio/` (también los de la versión Cartoon).
+- **Tipografía de la versión Papel:** Fraunces (SIL Open Font License, `public/fonts/Fraunces-OFL.txt`).
+- **Música y efectos:** originales, sintetizados en `tools/audio/` (también los de las versiones Cartoon y Papel).
+- **Voz de la versión Papel:** Supertonic 3 de Supertone (código MIT, modelo OpenRAIL-M), ejecutado localmente.
+- **Ilustraciones de la versión Papel:** originales, dibujadas por código (`src/papel/`); el producto es la
+  fotografía oficial recortada.
 - **Ilustraciones Cartoon:** derivadas por filtro de las fotografías oficiales de Shure de arriba
   (`public/toon/`), sin agregar ni quitar elementos del producto.
 - **Datos técnicos mostrados:** micrófono dinámico, patrón cardioide y respuesta plana/sonido natural, según la

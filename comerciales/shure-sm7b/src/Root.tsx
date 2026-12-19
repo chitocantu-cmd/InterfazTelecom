@@ -5,6 +5,8 @@ import { Cover } from "./Cover";
 import { commercialSchema, CommercialProps, defaultCommercialProps, noVoiceoverProps } from "./config/schema";
 import { DURATION_FRAMES, FPS, sec, TL } from "./lib/time";
 import { Cartoon, CartoonCover, CartoonSceneOnly, TOON_SCENES } from "./toon/Cartoon";
+import { Papel, PapelCover, PapelSceneOnly, PAPEL_SCENES } from "./papel/Papel";
+import TLP from "./config/timeline-papel.json";
 
 const W = 1080;
 const H = 1920;
@@ -23,6 +25,13 @@ const TOON_SCENE_COMPONENTS = Object.fromEntries(
     return [id, C];
   }),
 ) as Record<(typeof TOON_SCENES)[number]["id"], React.FC<CommercialProps>>;
+
+const PAPEL_SCENE_COMPONENTS = Object.fromEntries(
+  PAPEL_SCENES.map(({ id }) => {
+    const C: React.FC<CommercialProps> = (props) => <PapelSceneOnly {...props} scene={id} />;
+    return [id, C];
+  }),
+) as Record<(typeof PAPEL_SCENES)[number]["id"], React.FC<CommercialProps>>;
 
 const sceneSlug = (name: string) =>
   name
@@ -105,6 +114,47 @@ export const RemotionRoot: React.FC = () => {
                 key={id}
                 id={`Cartoon0${i + 1}-${sceneSlug(name)}`}
                 component={TOON_SCENE_COMPONENTS[id]}
+                durationInFrames={sec(sc.to) - sec(sc.from)}
+                fps={FPS}
+                width={W}
+                height={H}
+                schema={commercialSchema}
+                defaultProps={defaultCommercialProps}
+              />
+            );
+          })}
+        </Folder>
+      </Folder>
+      <Folder name="Papel">
+        <Composition
+          id="ComercialSM7B-Papel"
+          component={Papel}
+          durationInFrames={DURATION_FRAMES}
+          fps={FPS}
+          width={W}
+          height={H}
+          schema={commercialSchema}
+          defaultProps={defaultCommercialProps}
+        />
+        <Composition
+          id="ComercialSM7B-Papel-SinLocucion"
+          component={Papel}
+          durationInFrames={DURATION_FRAMES}
+          fps={FPS}
+          width={W}
+          height={H}
+          schema={commercialSchema}
+          defaultProps={noVoiceoverProps}
+        />
+        <Still id="Portada-Papel" component={PapelCover} width={W} height={H} schema={commercialSchema} defaultProps={defaultCommercialProps} />
+        <Folder name="Papel-Escenas">
+          {PAPEL_SCENES.map(({ id, name }, i) => {
+            const sc = TLP.scenes[id];
+            return (
+              <Composition
+                key={id}
+                id={`Papel0${i + 1}-${sceneSlug(name)}`}
+                component={PAPEL_SCENE_COMPONENTS[id]}
                 durationInFrames={sec(sc.to) - sec(sc.from)}
                 fps={FPS}
                 width={W}
