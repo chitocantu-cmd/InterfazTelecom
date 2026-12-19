@@ -1,0 +1,48 @@
+{
+  "name": "shure-sm7b",
+  "version": "1.0.0",
+  "description": "Comercial vertical Shure SM7B para Interfaz de Monterrey (Remotion)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "upgrade": "remotion upgrade",
+    "lint": "eslint src && tsc",
+    "render": "remotion render ComercialSM7B out/Interfaz_Shure-SM7B_Reel_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "render:sinvoz": "remotion render ComercialSM7B-SinLocucion out/Interfaz_Shure-SM7B_Reel_SinLocucion_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "portada": "remotion still Portada out/Interfaz_Shure-SM7B_Portada_1080x1920.png",
+    "render:cartoon": "remotion render ComercialSM7B-Cartoon out/Interfaz_Shure-SM7B_Cartoon_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "render:cartoon:sinvoz": "remotion render ComercialSM7B-Cartoon-SinLocucion out/Interfaz_Shure-SM7B_Cartoon_SinLocucion_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "portada:cartoon": "remotion still Portada-Cartoon out/Interfaz_Shure-SM7B_Cartoon_Portada_1080x1920.png",
+    "audio:papel": "python tools/audio/build_audio_papel.py",
+    "render:papel": "remotion render ComercialSM7B-Papel out/Interfaz_Shure-SM7B_Papel_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "render:papel:sinvoz": "remotion render ComercialSM7B-Papel-SinLocucion out/Interfaz_Shure-SM7B_Papel_SinLocucion_1080x1920_60fps.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "portada:papel": "remotion still Portada-Papel out/Interfaz_Shure-SM7B_Papel_Portada_1080x1920.png"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

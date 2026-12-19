@@ -1,0 +1,8 @@
+# Entorno aparte para la locución de la versión Papel (PyTorch)
+# Paso 1 (disenar_voz_qwen.py):
+qwen-tts==0.1.1
+# Pasos 2 y 3 (locutar_chatterbox_mx.py, cortar_frases.py), en otro entorno por las versiones de transformers:
+#   pip install "git+https://github.com/resemble-ai/chatterbox@master" soundfile librosa
+#   (instala torch 2.6.0, torchaudio 2.6.0 y transformers 5.2.0)
+soundfile
+librosa

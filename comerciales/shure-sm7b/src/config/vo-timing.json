@@ -1,0 +1,58 @@
+[
+  {
+    "id": "p1",
+    "text": "Antes de que te vean...",
+    "start": 1.25,
+    "end": 2.842,
+    "caption": false
+  },
+  {
+    "id": "p2",
+    "text": "Te escuchan.",
+    "start": 3.22,
+    "end": 4.389,
+    "caption": false
+  },
+  {
+    "id": "p3",
+    "text": "Cada palabra.",
+    "start": 6.35,
+    "end": 7.426,
+    "caption": true
+  },
+  {
+    "id": "p4",
+    "text": "Cada detalle.",
+    "start": 7.85,
+    "end": 8.952,
+    "caption": true
+  },
+  {
+    "id": "p5",
+    "text": "Cada historia.",
+    "start": 9.35,
+    "end": 10.497,
+    "caption": true
+  },
+  {
+    "id": "p6",
+    "text": "Shure SM7B.",
+    "start": 15.2,
+    "end": 16.964,
+    "caption": true
+  },
+  {
+    "id": "p7",
+    "text": "El micrófono profesional para llevar tus ideas al sonido.",
+    "start": 17.55,
+    "end": 20.956,
+    "caption": true
+  },
+  {
+    "id": "p8",
+    "text": "Encuéntralo en Interfaz.",
+    "start": 21.6,
+    "end": 23.427,
+    "caption": false
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "_comment": "Versión Papel (diorama de papel recortado). Mismos 25 s y mismos golpes que el comercial; cortes y frases propios. La leen src/papel/* y tools/audio/build_audio_papel.py.",
+  "fps": 60,
+  "durationSec": 25,
+  "bpm": 120,
+  "gridStartSec": 3.0,
+  "scenes": {
+    "silence": { "from": 0, "to": 3 },
+    "reveal": { "from": 3, "to": 6 },
+    "precision": { "from": 6, "to": 11 },
+    "create": { "from": 11, "to": 17 },
+    "hero": { "from": 17, "to": 21 },
+    "close": { "from": 21, "to": 25 }
+  },
+  "cuts": {
+    "precision": [6.0, 7.6, 9.1, 10.6],
+    "create": [11.0, 12.3, 13.55, 14.85]
+  },
+  "vo": [
+    { "id": "p1", "at": 1.0, "text": "Antes de que te vean...", "caption": false },
+    { "id": "p2", "at": 3.25, "text": "Te escuchan.", "caption": false },
+    { "id": "p3", "at": 6.35, "text": "Cada palabra.", "caption": false },
+    { "id": "p4", "at": 7.85, "text": "Cada detalle.", "caption": false },
+    { "id": "p5", "at": 9.35, "text": "Cada historia.", "caption": false },
+    { "id": "p6", "at": 14.85, "text": "Shure SM7B.", "caption": false },
+    { "id": "p7", "at": 17.4, "text": "El micrófono profesional para llevar tus ideas al sonido.", "caption": true },
+    { "id": "p8", "at": 21.6, "text": "Encuéntralo en Interfaz.", "caption": false }
+  ],
+  "sfx": {
+    "preHitSilence": 2.92,
+    "hits": [3.0, 11.0, 17.0, 24.0],
+    "softHits": [21.0],
+    "windowLights": [11.05, 12.3, 13.55],
+    "tags": [6.3, 7.8, 9.3],
+    "priceTag": 18.9
+  }
+}
