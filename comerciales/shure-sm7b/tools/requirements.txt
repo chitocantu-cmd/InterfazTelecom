@@ -5,7 +5,7 @@ pillow==13.0.0
 pyloudnorm==0.2.0
 scipy==1.18.1
 soundfile==0.14.0
-# versión Papel (recortes, locución Supertonic 3 y verificación con Whisper)
+# versión Papel (recortes y verificación de la locución con Whisper; la voz usa tools/voice/requirements-voz.txt)
 opencv-python-headless==5.1.0.95
 sherpa-onnx==2.0.4
 librosa==1.1.0

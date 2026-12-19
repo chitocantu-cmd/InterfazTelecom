@@ -1,0 +1,66 @@
+[
+ {
+  "id": "p1",
+  "duracion": 1.36,
+  "habla_en_lectura": [
+   0.14,
+   1.16
+  ]
+ },
+ {
+  "id": "p2",
+  "duracion": 0.905,
+  "habla_en_lectura": [
+   1.74,
+   2.4
+  ]
+ },
+ {
+  "id": "p3",
+  "duracion": 1.095,
+  "habla_en_lectura": [
+   3.3,
+   4.12
+  ]
+ },
+ {
+  "id": "p4",
+  "duracion": 1.15,
+  "habla_en_lectura": [
+   4.95,
+   5.85
+  ]
+ },
+ {
+  "id": "p5",
+  "duracion": 1.13,
+  "habla_en_lectura": [
+   6.61,
+   7.47
+  ]
+ },
+ {
+  "id": "p6",
+  "duracion": 2.305,
+  "habla_en_lectura": [
+   8.33,
+   10.61
+  ]
+ },
+ {
+  "id": "p7",
+  "duracion": 3.315,
+  "habla_en_lectura": [
+   11.59,
+   14.6
+  ]
+ },
+ {
+  "id": "p8",
+  "duracion": 1.885,
+  "habla_en_lectura": [
+   15.46,
+   16.94
+  ]
+ }
+]

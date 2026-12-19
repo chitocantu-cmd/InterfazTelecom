@@ -2,7 +2,7 @@
 piano eléctrico, caja de música, escobillas) y efectos de papel sincronizados con src/config/timeline-papel.json.
 
 Salidas: public/audio/papel_vo.wav, public/audio/papel_novo.wav, src/config/vo-timing-papel.json
-Locución: audio-src/vo-papel/<id>.wav (voz sintética generada con tools/voice/generate_vo_supertonic.py;
+Locución: audio-src/vo-papel/<id>.wav (voz sintética: tools/voice/disenar_voz_qwen.py → locutar_chatterbox_mx.py → cortar_frases.py;
           para usar un locutor real basta con reemplazar esos archivos y volver a ejecutar).
 Uso:      python tools/audio/build_audio_papel.py
 """

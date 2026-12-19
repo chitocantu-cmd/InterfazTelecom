@@ -78,7 +78,7 @@ tools/
   assets/toonify.py         ← versión cartoon de las fotos oficiales (public/toon/)
   audio/build_audio_cartoon.py, audio/toon_instruments.py ← música y efectos de la versión Cartoon
   assets/papel_assets.py    ← textura de papel y recortes "de collage" de las fotos oficiales (public/papel/)
-  voice/generate_vo_supertonic.py ← locución de la versión Papel (Supertonic 3 local + verificación con Whisper)
+  voice/disenar_voz_qwen.py, voice/locutar_chatterbox_mx.py, voice/cortar_frases.py ← locución de la versión Papel
   audio/build_audio_papel.py, audio/papel_instruments.py ← música y efectos de la versión Papel
   qc/stills.mjs, qc/sheet.py ← cuadros sueltos y hojas de contacto para revisión
 ```
@@ -169,13 +169,20 @@ suave a 60 fps, con paralaje entre capas y sombras reales de papel sobre papel):
 - **Audio** (`npm run audio:papel`): música original en re mayor a 120 BPM con guitarra de nylon, piano
   eléctrico, caja de música y escobillas; efectos de papel sintetizados (rasgado, roce, etiquetas, letras de
   cartón), grillos y ciudad de noche, pájaros al amanecer. Misma mezcla y mismo máster (−14 LUFS, −1.2 dBFS).
-- **Voz:** nueva, local y sin nube: Supertonic 3 (Supertone), hablante 6, masculina grave, en español
-  (`tools/voice/generate_vo_supertonic.py`). Se generaron varias tomas por bloque y se conservaron sólo las que
-  Whisper transcribe exactamente igual al guion, eligiendo la de entonación más viva. Código MIT; el modelo
-  tiene licencia **OpenRAIL-M** (permite uso comercial con restricciones de uso responsable). Sigue siendo una
-  voz sintética: para la pauta final se recomienda un locutor profesional (grabe `audio-src/vo-papel/p1…p8.wav`
-  y ejecute `npm run audio:papel`). En `out/casting-voces/` están la voz elegida y cuatro alternativas
-  (dos masculinas y dos femeninas) leyendo el guion completo.
+- **Voz:** locutor masculino grave con acento mexicano (voz 1 del casting). Se hace en tres pasos, todos locales:
+  1. `tools/voice/disenar_voz_qwen.py` crea el timbre desde una descripción escrita ("locutor de radio mexicano
+     de unos 40 años, barítono cálido…") con **Qwen3-TTS VoiceDesign** (Apache-2.0). No se clona a ninguna
+     persona real.
+  2. `tools/voice/locutar_chatterbox_mx.py` lee el guion completo con ese timbre usando **Chatterbox
+     Multilingual afinado para español de Latinoamérica y México** (Resemble AI, MIT). Sus salidas llevan la
+     marca de agua inaudible Perth de Resemble AI.
+  3. `tools/voice/cortar_frases.py` alinea la lectura palabra por palabra (wav2vec2 en español, Apache-2.0),
+     la corta en `audio-src/vo-papel/p1…p8.wav` y acorta la pausa de "Shure… SM7B" a 0.25 s.
+
+  El timbre y la lectura completa quedan en `audio-src/vo-papel/referencia/`. Cada frase se verificó con
+  Whisper (transcripción idéntica al guion). Sigue siendo una voz sintética: para la pauta final se puede grabar
+  a un locutor profesional en `audio-src/vo-papel/p1…p8.wav` y ejecutar `npm run audio:papel`. Estas
+  herramientas necesitan PyTorch en un entorno aparte (`tools/voice/requirements-voz.txt`).
 - Composiciones en Studio: carpeta **Papel** (`ComercialSM7B-Papel`, `ComercialSM7B-Papel-SinLocucion`,
   `Portada-Papel` y cada escena). Tiempos propios en `src/config/timeline-papel.json`.
 
@@ -201,7 +208,8 @@ suave a 60 fps, con paralaje entre capas y sombras reales de papel sobre papel):
   versión Cartoon, Bangers (SIL Open Font License, `public/fonts/Bangers-OFL.txt`).
 - **Tipografía de la versión Papel:** Fraunces (SIL Open Font License, `public/fonts/Fraunces-OFL.txt`).
 - **Música y efectos:** originales, sintetizados en `tools/audio/` (también los de las versiones Cartoon y Papel).
-- **Voz de la versión Papel:** Supertonic 3 de Supertone (código MIT, modelo OpenRAIL-M), ejecutado localmente.
+- **Voz de la versión Papel:** sintética, generada localmente con Qwen3-TTS VoiceDesign (Qwen, Apache-2.0) y
+  Chatterbox Multilingual es-MX (Resemble AI, MIT); alineación con wav2vec2-large-xlsr-53-spanish (Apache-2.0).
 - **Ilustraciones de la versión Papel:** originales, dibujadas por código (`src/papel/`); el producto es la
   fotografía oficial recortada.
 - **Ilustraciones Cartoon:** derivadas por filtro de las fotografías oficiales de Shure de arriba
