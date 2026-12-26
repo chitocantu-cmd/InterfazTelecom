@@ -140,11 +140,11 @@ const draw = (r: Rig, frame: number, plate: THREE.Texture | null) => {
   // destellos: cruce por el cero, cambio de plano, golpes, 2027 y llegada del logotipo
   const pulse = (a: number, up: number, dn: number) => (t < a ? Math.exp(-(a - t) / up) : Math.exp(-(t - a) / dn));
   f.flash.value =
-    0.5 * pulse(3.9, 0.03, 0.12) + 0.10 * beat + 1.25 * (s >= 0 ? Math.exp(-s * 17) : Math.exp(s * 45)) + 0.55 * pulse(21.2, 0.05, 0.16) + 0.25 * pulse(22.4, 0.05, 0.2);
+    0.5 * pulse(3.9, 0.03, 0.12) + 0.10 * beat + 1.25 * (s >= 0 ? Math.exp(-s * 17) : Math.exp(s * 45)) + 0.08 * pulse(21.2, 0.05, 0.10) + 0.05 * pulse(22.4, 0.05, 0.2);
   if (t > 11.4 && t < 12) f.flashC.value.set(0.3, 0.5, 1.0);
   else if (Math.abs(s) < 0.5) f.flashC.value.set(1.0, 0.70, 0.36);
   else f.flashC.value.set(1.0, 0.36, 0.10);
-  f.fade.value = smooth(-0.05, 0.25, t) * (1 - smooth(28.15, 28.48, t));
+  f.fade.value = smooth(-0.16, 0.2, t) * (1 - smooth(28.15, 28.48, t));
   f.vig.value = 0.34;
   r.post.render(r.gl, plate ?? r.black, 1);
 };

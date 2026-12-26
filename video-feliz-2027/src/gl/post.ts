@@ -55,7 +55,9 @@ export const makePost = (w: number, h: number) => {
        vec2 d=uv_-0.5; vec3 c;
        if(ca>0.0002){ c=vec3(S(uv_-d*ca).r,S(uv_).g,S(uv_+d*ca).b); } else c=S(uv_);
        c+=texture2D(bloom,uv_).rgb*bloomK+texture2D(rays,uv_).rgb*rayK;
-       c+=flashC*flash;
+       // destello: sube la exposición y nace del centro; sólo el golpe del 2027 llena el cuadro
+       float fr=length((uv_-vec2(0.5,0.54))*vec2(1.0,1.7)); float fk=mix(exp(-fr*fr*11.0),1.0,smoothstep(0.6,1.15,flash));
+       c=c*(1.0+0.8*min(flash,1.0))+flashC*flash*fk;
        float v=1.0-vig*smoothstep(0.45,1.15,length(d*vec2(1.0,1.15))*1.55); c*=v;
        // contraste y saturación
        float l=dot(c,vec3(0.2126,0.7152,0.0722)); c=max(mix(vec3(l),c,1.10),0.0);

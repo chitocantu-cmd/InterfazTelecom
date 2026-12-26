@@ -1,7 +1,7 @@
 # Interfaz · Feliz 2027 — «Conectados hacia el futuro»
 
 Felicitación de Año Nuevo de Interfaz. Vertical 9:16, 1080 × 1920, 60 fps, 28.5 s.
-La pieza terminada es `Interfaz-Feliz-2027.mp4`.
+La pieza terminada es `out/Interfaz-Feliz-2027.mp4` (la carpeta `out/` no se versiona por su peso).
 
 ## La idea
 
@@ -57,6 +57,11 @@ Película:
 npm run render
 ```
 
+- Las placas se trazan a 810 × 1440. El comando anterior traza un cuadro de cada dos y completa los
+  intermedios por flujo óptico; en la versión entregada, los tramos con cámara rápida (vuelo, cuenta y
+  salida del logotipo) se trazaron cuadro por cuadro. Para hacerlo así, usa `--step 1`.
+- `public/scene/ultimo-2027.jpg` es el cuadro 1271 sin títulos: alimenta el fundido hacia el logotipo.
+  Si cambias la escena del 2027, vuelve a exportarlo.
 - Textos y tiempos: `src/Titles.tsx`.
 - Frases, posición y ritmo de la locución: `audio/voz.json`. Para usar un locutor real, sustituye
   `audio/locucion.wav`, ajusta los cortes y ejecuta de nuevo el audio.

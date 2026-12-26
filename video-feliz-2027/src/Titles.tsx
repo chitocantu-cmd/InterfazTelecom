@@ -157,22 +157,22 @@ const FelizAnoNuevo: React.FC = () => {
   const x1 = interpolate(j1, [0, 1], [540, 540 - total / 2 + W1 / 2]);
   const x2 = interpolate(j2, [0, 1], [540, 540 + total / 2 - W2 / 2]);
   const s2 = interpolate(j2, [0, 1], [255 / F, 1]);
-  const y2 = interpolate(j3, [0, 1], [1652, 1462]);
+  const y2 = interpolate(j3, [0, 1], [1666, 1462]);
   const golpe = 1 + 0.05 * Math.exp(-Math.max(0, t - 15.5) * 7) * (t > 15.5 ? 1 : 0);
   return (
     <>
-      <Velo y={1500} alto={560} fuerza={0.78} t0={15.2} t1={20.85} />
+      <Velo y={1500} alto={560} fuerza={0.78} t0={15.2} t1={20.5} />
       <Fibra y={1408} x={225} ancho={230} t0={15.35} t1={17.15} />
       <Fibra y={1408} x={855} ancho={230} t0={15.35} t1={17.15} />
       <div style={{ position: "absolute", inset: 0, transformOrigin: "540px 1500px", transform: `scale(${golpe})` }}>
-        <Linea texto="¡FELIZ" x={x1} y={1462} tam={F} t0={15.3} t1={20.85} color={ORO} canto={9} brillos={[16.4, 18.5, 19.9]} />
+        <Linea texto="¡FELIZ" x={x1} y={1462} tam={F} t0={15.3} t1={20.5} color={ORO} canto={9} brillos={[16.4, 18.5, 19.9]} />
         <div style={{ position: "absolute", inset: 0, transformOrigin: `${x2}px ${y2}px`, transform: `scale(${s2})` }}>
-          <Linea texto="AÑO NUEVO!" x={x2} y={y2} tam={F} t0={15.5} t1={20.85} color={ORO} canto={9} brillos={[16.5, 18.6, 20.0]} />
+          <Linea texto="AÑO NUEVO!" x={x2} y={y2} tam={F} t0={15.5} t1={20.5} color={ORO} canto={9} brillos={[16.5, 18.6, 20.0]} />
         </div>
       </div>
-      <Linea texto="Nuevos retos." x={309} y={1562} tam={64} t0={17.75} t1={20.85} fuente={TEXTO} peso={600} paso={0.016} />
-      <Linea texto="Grandes proyectos." x={707} y={1562} tam={64} t0={18.45} t1={20.85} fuente={TEXTO} peso={600} paso={0.016} />
-      <Linea texto="Infinitas conexiones." y={1640} tam={64} t0={19.2} t1={20.85} fuente={TEXTO} peso={700} color={ORO} paso={0.016} brillos={[20.0]} />
+      <Linea texto="Nuevos retos." x={309} y={1562} tam={64} t0={17.6} t1={20.5} fuente={TEXTO} peso={600} paso={0.016} />
+      <Linea texto="Grandes proyectos." x={707} y={1562} tam={64} t0={18.15} t1={20.5} fuente={TEXTO} peso={600} paso={0.016} />
+      <Linea texto="Infinitas conexiones." y={1640} tam={64} t0={18.75} t1={20.5} fuente={TEXTO} peso={700} color={ORO} paso={0.016} brillos={[20.0]} />
       <Destello x={132} y={1420} t0={16.45} r={130} />
       <Destello x={905} y={1480} t0={16.9} r={170} />
       <Destello x={300} y={1345} t0={18.55} r={120} />

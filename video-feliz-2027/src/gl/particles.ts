@@ -87,6 +87,8 @@ void main(){
   } else if(t < 10.98){ p = hop(a0,a1, 9.5, 0.72, 0.28, 2.3, mv); hold=1.0-mv; }
   else if(t < 11.98){ p = hop(a1,a2, 11.0, 0.36, 0.14, 1.7, mv); hold=1.0-mv; }
   else if(t < 12.98){ p = hop(a2,a3, 12.0, 0.36, 0.14, 1.7, mv); hold=1.0-mv; }
+  if(t >= 9.0 && t < 12.98) br = mix(1.0,0.30,mv); // en vuelo se agolpan: se baja la energía para conservar el oro
+  else if(t < 9.0) {}
   else if(t < 13.5){
     // implosión: todo se concentra en un punto
     vec3 c = vec3(0.0,-1.0,10.6)+ (rnd.yzw-0.5)*0.9;
