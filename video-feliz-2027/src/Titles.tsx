@@ -215,8 +215,8 @@ export const Titles: React.FC = () => {
       <Velo y={1090} alto={640} fuerza={0.42} t0={22.6} t1={28.6} tono="40,0,24" />
       <Linea texto="SIGAMOS CONECTANDO" y={996} tam={130} t0={22.75} t1={29} paso={0.022} brillos={[24.6, 27.0]} />
       <Linea texto="EL FUTURO" y={1216} tam={277} t0={23.45} t1={29} color={ORO} canto={11} paso={0.04} brillos={[24.75, 27.15]} />
-      <Linea texto="Nuestros mejores deseos para este 2027" y={1312} tam={60} t0={24.4} t1={29} fuente={TEXTO} peso={600} paso={0.01} />
-      <Linea texto="interfaz.com.mx" y={1442} tam={92} t0={25.1} t1={29} fuente={TEXTO} peso={700} paso={0.02} brillos={[26.6]} />
+      <Linea texto="Nuestros mejores deseos para este 2027" y={1312} tam={60} t0={23.95} t1={29} fuente={TEXTO} peso={600} paso={0.01} />
+      <Linea texto="interfaz.com.mx" y={1442} tam={92} t0={24.25} t1={29} fuente={TEXTO} peso={700} paso={0.02} brillos={[25.6, 27.4]} />
       <Fibra y={1480} ancho={560} t0={25.3} t1={29} />
       <Destello x={870} y={1030} t0={24.0} r={170} />
       <Destello x={205} y={1090} t0={26.0} r={130} />
