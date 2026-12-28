@@ -1,5 +1,6 @@
 """Mezcla final: locución + música + efectos → public/audio/mezcla.wav (-14 LUFS, pico real ≤ -1 dB)."""
 import json, subprocess, sys
+from scipy.ndimage import maximum_filter1d
 from motor import *
 import pyloudnorm as pyln
 D = os.environ.get("TMP_AUDIO", "/tmp"); AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -34,17 +35,26 @@ def estira(x, k):                                    # Rubber Band conserva tono
     return np.frombuffer(p.stdout).copy()
 for f in V["frases"]:
     a, b = f["corte"]; s = raw[int(a * sr):int(b * sr)].copy(); e = min(len(s) // 4, int(.03 * sr)); s[:int(.008*sr)] *= np.linspace(0, 1, int(.008*sr)); s[-e:] *= np.linspace(1, 0, e)
-    s = estira(s, f.get("tempo", 1)); s = resample(s, int(len(s) * SR / sr)); i = int(f["en"] * SR); voz[i:i+len(s), 0] += s * db(f.get("g", 0)); f["fin"] = f["en"] + len(s) / SR
+    s = estira(s, f["tempo"]) if abs(f.get("tempo", 1) - 1) > .004 else s; s = resample(s, int(len(s) * SR / sr)); i = int(f["en"] * SR); voz[i:i+len(s), 0] += s * db(f.get("g", 0)); f["fin"] = f["en"] + len(s) / SR
+    if f.get("ataque"): m = int(.45 * SR); voz[i:i+m, 0] *= db(f["ataque"] * np.clip(np.linspace(2.2, 0, m), 0, 1))   # asegura la primera sílaba
     CEDE[max(0, i - SR // 5):i + len(s) + SR // 5] = f.get("cede", 1)
 CEDE = filt(CEDE, 'low', 2, 1, True)
-voz = filt(voz, 'high', 85); voz = campana(voz, 280, -2.0, .9); voz = campana(voz, 3400, 2.6, .8); voz = shelf(voz, 8500, 3.0)
-voz *= .1 / np.sqrt((voz[nivel(voz) > .02] ** 2).mean()); voz = compresor(voz, -23, 2.6, 6, 80); voz = compresor(voz, -15, 4, 2, 40)
-sib = filt(voz, 'band', [5500, 9800]); ns = 20 * np.log10(nivel(sib, 4)); voz = voz - sib * (1 - db(suaviza(np.minimum(0, (-31 - ns) * .6), 1, 25)))[:, None]
-est = np.repeat(voz, 2, 1); amb = rev(est, ir(.45, .004, 7000, 7)) * .075 + rev(est, ir(2.2, .035, 6000, 8)) * .050
+if V.get("proceso") == "natural":                    # respeta la interpretación: poca ecualización y compresión suave
+    voz = filt(voz, 'high', 70); voz = campana(voz, 250, -1.2, .8); voz = campana(voz, 4200, 1.4, .7); voz = shelf(voz, 8000, 3.0)
+    voz *= .1 / np.sqrt((voz[nivel(voz) > .02] ** 2).mean()); voz = compresor(voz, -20, 2.0, 12, 140); SALA = (.045, .022)
+else:
+    voz = filt(voz, 'high', 85); voz = campana(voz, 280, -2.0, .9); voz = campana(voz, 3400, 2.6, .8); voz = shelf(voz, 8500, 3.0)
+    voz *= .1 / np.sqrt((voz[nivel(voz) > .02] ** 2).mean()); voz = compresor(voz, -23, 2.6, 6, 80); voz = compresor(voz, -15, 4, 2, 40)
+    sib = filt(voz, 'band', [5500, 9800]); ns = 20 * np.log10(nivel(sib, 4)); voz = voz - sib * (1 - db(suaviza(np.minimum(0, (-31 - ns) * .6), 1, 25)))[:, None]
+    SALA = (.075, .050)
+est = np.repeat(voz, 2, 1); amb = rev(est, ir(.45, .004, 7000, 7)) * SALA[0] + rev(est, ir(2.2, .035, 6000, 8)) * SALA[1]
 est = est + amb; est *= db(V.get("lufs", -15.5) - lufs(est[:N])) 
 
 # ───── la música cede su lugar a la voz ─────
-act = np.clip((20 * np.log10(nivel(voz, 40)) + 44) / 14, 0, 1); g = suaviza(-act, 70, 420) * CEDE
+act = np.clip((20 * np.log10(nivel(voz, 40)) + 44) / 14, 0, 1)
+if V.get("anticipa"):                                # abre el espacio antes de la primera sílaba, sin cerrarlo antes de la última
+    n = int(V["anticipa"] * SR); act = maximum_filter1d(act, n, origin=-(n // 2 - 1))
+g = suaviza(-act, 70, 420) * CEDE
 g = np.concatenate([g[int(.09 * SR):], np.zeros(int(.09 * SR))])   # se anticipa 90 ms
 def cede(x, graves, medios):
     lo = filt(x, 'low', 180, 2); return lo * db(g * graves)[:, None] + (x - lo) * db(g * medios)[:, None]

@@ -1,0 +1,42 @@
+{
+ "toma": "voces/7-hombre-grave.flac",
+ "proceso": "natural",
+ "lufs": -15.0,
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026. Hoy celebramos las metas alcanzadas, y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    0.0,
+    9.92
+   ],
+   "tempo": 1,
+   "en": 0.35,
+   "g": 0,
+   "cede": 1.6
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    10.32,
+    16.552
+   ],
+   "tempo": 1,
+   "en": 14.95,
+   "g": 2.4,
+   "cede": 2.2,
+   "ataque": 3
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz, ¡feliz Año Nuevo!",
+   "corte": [
+    16.952,
+    20.613
+   ],
+   "tempo": 1,
+   "en": 22.75,
+   "g": 1.4,
+   "cede": 2.2
+  }
+ ],
+ "anticipa": 0.32
+}

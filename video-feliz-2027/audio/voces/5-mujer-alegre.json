@@ -1,0 +1,41 @@
+{
+ "toma": "voces/5-mujer-alegre.flac",
+ "proceso": "natural",
+ "lufs": -15.0,
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026. Hoy celebramos las metas alcanzadas, y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    0.0,
+    9.44
+   ],
+   "tempo": 1,
+   "en": 0.35,
+   "g": 0,
+   "cede": 1.6
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    9.84,
+    14.8
+   ],
+   "tempo": 1,
+   "en": 15.0,
+   "g": 1.6,
+   "cede": 2.2
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz, ¡feliz Año Nuevo!",
+   "corte": [
+    15.2,
+    18.88
+   ],
+   "tempo": 1,
+   "en": 22.75,
+   "g": 1.4,
+   "cede": 2.2
+  }
+ ],
+ "anticipa": 0.32
+}

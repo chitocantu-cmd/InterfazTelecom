@@ -67,7 +67,9 @@ npm run render
   `audio/locucion.wav`, ajusta los cortes y ejecuta de nuevo el audio.
 
 - Voces alternativas ya sincronizadas: `audio/voces/`. Para mezclar una sin tocar la principal:
-  `cd audio && VOZ=voces/2-mujer-calida.json SALIDA=../out/voz2.wav python3 mezcla.py`.
+  `cd audio && VOZ=voces/7-hombre-grave.json SALIDA=../out/voz7.wav python3 mezcla.py`.
+  Las 1–4 son la primera tanda (descartada). Las 5–9 usan otro motor a 48 kHz, van a su velocidad
+  original (sin estirar) y llevan `"proceso": "natural"`: compresión, ecualización y sala más ligeras.
 
 ## Licencias
 
@@ -76,7 +78,8 @@ npm run render
 | Logotipo | interfaz.com.mx | Propiedad de Interfaz |
 | Música y efectos | Originales, compuestos en `audio/partitura.py` y `audio/efectos.py` | Propios del proyecto |
 | Muestras orquestales | VSCO-2 Community Edition (Versilian Studios) | CC0 1.0 |
-| Locución | Voz sintética, Qwen3-TTS 1.7B VoiceDesign | Apache 2.0 |
+| Locución principal y voces 1–4 | Voz sintética, Qwen3-TTS 1.7B VoiceDesign | Apache 2.0 |
+| Voces 5–9 | Voz sintética, VoxCPM2 (la 7 parte de la voz *Rodrigo* incluida en ZONOS3-Mini) | Apache 2.0 |
 | Bebas Neue, Barlow Condensed | Fontsource | SIL OFL 1.1 |
 | Modelos 3D | Procedurales, propios | Propios del proyecto |
 | Remotion | remotion.dev | Gratuita para empresas de hasta 3 personas; las más grandes requieren licencia de empresa |

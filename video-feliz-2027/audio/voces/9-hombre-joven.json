@@ -1,0 +1,42 @@
+{
+ "toma": "voces/9-hombre-joven.flac",
+ "proceso": "natural",
+ "lufs": -15.0,
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026. Hoy celebramos las metas alcanzadas, y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    0.0,
+    9.76
+   ],
+   "tempo": 1,
+   "en": 0.35,
+   "g": 0,
+   "cede": 1.6
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    10.16,
+    15.92
+   ],
+   "tempo": 1,
+   "en": 15.1,
+   "g": 1.6,
+   "cede": 2.2,
+   "ataque": 3.5
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz, ¡feliz Año Nuevo!",
+   "corte": [
+    16.32,
+    20.0
+   ],
+   "tempo": 1,
+   "en": 22.75,
+   "g": 1.4,
+   "cede": 2.2
+  }
+ ],
+ "anticipa": 0.32
+}
