@@ -1,0 +1,43 @@
+{
+ "toma": "voces/10-mujer-serena.flac",
+ "proceso": "natural",
+ "lufs": -16.0,
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026. Hoy celebramos las metas alcanzadas, y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    0.0,
+    10.4
+   ],
+   "tempo": 1,
+   "en": 0.12,
+   "g": 0,
+   "cede": 2.2
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    10.8,
+    15.6
+   ],
+   "tempo": 1,
+   "en": 15.2,
+   "g": 0.8,
+   "cede": 2.9,
+   "ataque": 2
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz, ¡feliz Año Nuevo!",
+   "corte": [
+    16.0,
+    19.84
+   ],
+   "tempo": 1,
+   "en": 22.85,
+   "g": 0.6,
+   "cede": 2.7
+  }
+ ],
+ "anticipa": 0.35,
+ "brillo": 0.5
+}

@@ -40,7 +40,8 @@ for f in V["frases"]:
     CEDE[max(0, i - SR // 5):i + len(s) + SR // 5] = f.get("cede", 1)
 CEDE = filt(CEDE, 'low', 2, 1, True)
 if V.get("proceso") == "natural":                    # respeta la interpretación: poca ecualización y compresión suave
-    voz = filt(voz, 'high', 70); voz = campana(voz, 250, -1.2, .8); voz = campana(voz, 4200, 1.4, .7); voz = shelf(voz, 8000, 3.0)
+    BR = V.get("brillo", 1)                          # 0 = timbre original de la toma, sin realce de agudos
+    voz = filt(voz, 'high', 70); voz = campana(voz, 250, -1.2, .8); voz = campana(voz, 4200, 1.4 * BR, .7); voz = shelf(voz, 8000, 3.0 * BR)
     voz *= .1 / np.sqrt((voz[nivel(voz) > .02] ** 2).mean()); voz = compresor(voz, -20, 2.0, 12, 140); SALA = (.045, .022)
 else:
     voz = filt(voz, 'high', 85); voz = campana(voz, 280, -2.0, .9); voz = campana(voz, 3400, 2.6, .8); voz = shelf(voz, 8500, 3.0)

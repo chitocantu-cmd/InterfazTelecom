@@ -73,6 +73,8 @@ Versión ligera para WhatsApp (menos de 10 MB, 720×1280 a 30 fps): `./exporta-w
   `cd audio && VOZ=voces/7-hombre-grave.json SALIDA=../out/voz7.wav python3 mezcla.py`.
   La 0 es la de la primera versión (`audio/locucion.wav`) y las 1–4, la primera tanda. Las 5–9 usan otro motor a 48 kHz, van a su velocidad
   original (sin estirar) y llevan `"proceso": "natural"`: compresión, ecualización y sala más ligeras.
+  Las 10 y 11 son la tanda tranquila: registro de conversación, sin exclamaciones ni realce de agudos
+  (`"brillo"`) y con la música más abajo bajo la voz.
 
 ## Licencias
 
@@ -82,7 +84,7 @@ Versión ligera para WhatsApp (menos de 10 MB, 720×1280 a 30 fps): `./exporta-w
 | Música y efectos | Originales, compuestos en `audio/partitura.py` y `audio/efectos.py` | Propios del proyecto |
 | Muestras orquestales | VSCO-2 Community Edition (Versilian Studios) | CC0 1.0 |
 | Locución principal (voz 1) y voces 0–4 | Voz sintética, Qwen3-TTS 1.7B VoiceDesign | Apache 2.0 |
-| Voces 5–9 | Voz sintética, VoxCPM2 (la 7 parte de la voz *Rodrigo* incluida en ZONOS3-Mini) | Apache 2.0 |
+| Voces 5–11 | Voz sintética, VoxCPM2 (la 7 parte de la voz *Rodrigo* incluida en ZONOS3-Mini) | Apache 2.0 |
 | Bebas Neue, Barlow Condensed | Fontsource | SIL OFL 1.1 |
 | Modelos 3D | Procedurales, propios | Propios del proyecto |
 | Remotion | remotion.dev | Gratuita para empresas de hasta 3 personas; las más grandes requieren licencia de empresa |
