@@ -1,0 +1,62 @@
+{
+ "toma": "voces/4-hombre-cercano.flac",
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026.",
+   "corte": [
+    0.075,
+    5.22
+   ],
+   "tempo": 1.126,
+   "en": 0.25
+  },
+  {
+   "txt": "Hoy celebramos las metas alcanzadas",
+   "corte": [
+    5.895,
+    8.07
+   ],
+   "tempo": 1.126,
+   "en": 4.98
+  },
+  {
+   "txt": "y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    8.52,
+    12.07
+   ],
+   "tempo": 1.126,
+   "en": 7.07
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    12.76,
+    18.645
+   ],
+   "tempo": 1.06,
+   "en": 14.85,
+   "cede": 1.7
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz,",
+   "corte": [
+    19.47,
+    22.05
+   ],
+   "tempo": 1.0,
+   "en": 22.4,
+   "cede": 1.1
+  },
+  {
+   "txt": "¡feliz Año Nuevo!",
+   "corte": [
+    22.64,
+    24.025
+   ],
+   "tempo": 1.0,
+   "en": 25.48,
+   "cede": 1.1
+  }
+ ]
+}

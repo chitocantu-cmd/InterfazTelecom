@@ -66,6 +66,9 @@ npm run render
 - Frases, posición y ritmo de la locución: `audio/voz.json`. Para usar un locutor real, sustituye
   `audio/locucion.wav`, ajusta los cortes y ejecuta de nuevo el audio.
 
+- Voces alternativas ya sincronizadas: `audio/voces/`. Para mezclar una sin tocar la principal:
+  `cd audio && VOZ=voces/2-mujer-calida.json SALIDA=../out/voz2.wav python3 mezcla.py`.
+
 ## Licencias
 
 | Recurso | Origen | Licencia |

@@ -3,7 +3,8 @@ import json, subprocess, sys
 from motor import *
 import pyloudnorm as pyln
 D = os.environ.get("TMP_AUDIO", "/tmp"); AQUI = os.path.dirname(os.path.abspath(__file__))
-V = json.load(open(AQUI + "/voz.json"))            # toma, cortes y posición de cada frase
+V = json.load(open(os.environ.get("VOZ", AQUI + "/voz.json")))   # toma, cortes y posición de cada frase
+SALIDA = os.environ.get("SALIDA", AQUI + "/../public/audio/mezcla.wav")
 mus, fx = np.load(D + "/musica.npy").astype(float), np.load(D + "/efectos.npy").astype(float); L = len(mus)
 met = pyln.Meter(SR); lufs = lambda x: met.integrated_loudness(x)
 db = lambda v: 10 ** (v / 20)
@@ -63,8 +64,8 @@ def limita(x, techo=db(-1.4)):
     q = np.minimum(q, 1 - lfilter([1 - r], [1, -r], 1 - q)); return x * uniform_filter1d(q, k)[:, None]
 for _ in range(4): gan = db(-14.0 - lufs(limita(mez))); mez *= gan
 sal = limita(np.tanh(mez * .9) / .9 if np.abs(mez).max() > 1.6 else mez)
-os.makedirs(AQUI + "/../public/audio", exist_ok=True); sf.write(AQUI + "/../public/audio/mezcla.wav", sal, SR, subtype="PCM_16")
-sf.write(D + "/solo_voz.wav", est[:N], SR); sf.write(D + "/solo_fondo.wav", (mez - est[:N] * 0), SR)
+os.makedirs(os.path.dirname(os.path.abspath(SALIDA)), exist_ok=True); sf.write(SALIDA, sal, SR, subtype="PCM_16")
+sf.write(D + "/solo_voz.wav", est[:N], SR)
 bg = cede(mus * db(AUTO)[:, None], 3.0, 7.5) * 1.55 + cede(fx, 2, 5) * 1.05
 for f in V["frases"]:
     i, j = int(f["en"] * SR), int(f["fin"] * SR); bd = lambda x: filt(x[i:j], 'band', [300, 4000]); print(f'{f["en"]:6.2f}–{f["fin"]:5.2f}  voz/fondo 300–4000 Hz: {20*np.log10(bd(est).std()/bd(bg).std()):5.1f} dB  {f["txt"]}')
