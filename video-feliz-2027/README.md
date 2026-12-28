@@ -57,6 +57,8 @@ Película:
 npm run render
 ```
 
+Versión ligera para WhatsApp (menos de 10 MB, 720×1280 a 30 fps): `./exporta-whatsapp.sh`.
+
 - Las placas se trazan a 810 × 1440. El comando anterior traza un cuadro de cada dos y completa los
   intermedios por flujo óptico; en la versión entregada, los tramos con cámara rápida (vuelo, cuenta y
   salida del logotipo) se trazaron cuadro por cuadro. Para hacerlo así, usa `--step 1`.
