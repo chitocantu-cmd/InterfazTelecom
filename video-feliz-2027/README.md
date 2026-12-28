@@ -75,6 +75,8 @@ Versión ligera para WhatsApp (menos de 10 MB, 720×1280 a 30 fps): `./exporta-w
   original (sin estirar) y llevan `"proceso": "natural"`: compresión, ecualización y sala más ligeras.
   Las 10 y 11 son la tanda tranquila: registro de conversación, sin exclamaciones ni realce de agudos
   (`"brillo"`) y con la música más abajo bajo la voz.
+  `muestra-1/2/3` son tres interpretaciones del guion nuevo (hombre, tono de plática) con Chatterbox
+  para español de México, sin compresor, ecualización ni eco. `voz_mx.py` es el generador.
 
 ## Licencias
 
@@ -84,6 +86,7 @@ Versión ligera para WhatsApp (menos de 10 MB, 720×1280 a 30 fps): `./exporta-w
 | Música y efectos | Originales, compuestos en `audio/partitura.py` y `audio/efectos.py` | Propios del proyecto |
 | Muestras orquestales | VSCO-2 Community Edition (Versilian Studios) | CC0 1.0 |
 | Locución principal (voz 1) y voces 0–4 | Voz sintética, Qwen3-TTS 1.7B VoiceDesign | Apache 2.0 |
+| Muestras 1–3 | Voz sintética, Chatterbox Multilingual es-MX/LatAm (Resemble AI), con timbres también sintéticos | MIT |
 | Voces 5–11 | Voz sintética, VoxCPM2 (la 7 parte de la voz *Rodrigo* incluida en ZONOS3-Mini) | Apache 2.0 |
 | Bebas Neue, Barlow Condensed | Fontsource | SIL OFL 1.1 |
 | Modelos 3D | Procedurales, propios | Propios del proyecto |
