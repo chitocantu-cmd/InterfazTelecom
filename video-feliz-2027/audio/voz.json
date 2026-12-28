@@ -1,11 +1,68 @@
 {
-  "toma": "locucion.wav",
-  "frases": [
-    { "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026.", "corte": [0.0, 5.57], "tempo": 1.18, "en": 0.3 },
-    { "txt": "Hoy celebramos las metas alcanzadas", "corte": [6.16, 8.51], "tempo": 1.18, "en": 5.2 },
-    { "txt": "y miramos hacia un futuro lleno de nuevas oportunidades.", "corte": [9.03, 12.22], "tempo": 1.18, "en": 7.4 },
-    { "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.", "corte": [13.17, 19.06], "tempo": 1.12, "en": 14.85, "g": 1.5, "cede": 1.7 },
-    { "txt": "De parte de todo el equipo de Interfaz,", "corte": [19.61, 22.36], "tempo": 1.12, "en": 22.4, "cede": 1.1 },
-    { "txt": "¡feliz Año Nuevo!", "corte": [22.89, 24.31], "tempo": 1.08, "en": 25.2, "g": 0.5, "cede": 1.1 }
-  ]
+ "toma": "voces/1-mujer-luminosa.flac",
+ "frases": [
+  {
+   "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026.",
+   "corte": [
+    0,
+    4.705
+   ],
+   "tempo": 1.057,
+   "en": 0.25,
+   "g": 1.3,
+   "cede": 1.45
+  },
+  {
+   "txt": "Hoy celebramos las metas alcanzadas",
+   "corte": [
+    5.21,
+    7.247
+   ],
+   "tempo": 1.057,
+   "en": 4.86,
+   "g": 1.3,
+   "cede": 1.45
+  },
+  {
+   "txt": "y miramos hacia un futuro lleno de nuevas oportunidades.",
+   "corte": [
+    7.6,
+    11.06
+   ],
+   "tempo": 1.057,
+   "en": 6.95
+  },
+  {
+   "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.",
+   "corte": [
+    12.0,
+    17.035
+   ],
+   "tempo": 1.0,
+   "en": 14.85,
+   "cede": 1.7,
+   "g": 1.0
+  },
+  {
+   "txt": "De parte de todo el equipo de Interfaz,",
+   "corte": [
+    17.555,
+    20.035
+   ],
+   "tempo": 1.0,
+   "en": 22.45,
+   "cede": 1.4,
+   "g": 1.0
+  },
+  {
+   "txt": "¡feliz Año Nuevo!",
+   "corte": [
+    20.825,
+    22.255
+   ],
+   "tempo": 1.0,
+   "en": 25.38,
+   "cede": 1.1
+  }
+ ]
 }

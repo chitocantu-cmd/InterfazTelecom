@@ -1,0 +1,11 @@
+{
+  "toma": "locucion.wav",
+  "frases": [
+    { "txt": "Gracias por permitirnos ser parte de tus proyectos durante este 2026.", "corte": [0.0, 5.57], "tempo": 1.18, "en": 0.3 },
+    { "txt": "Hoy celebramos las metas alcanzadas", "corte": [6.16, 8.51], "tempo": 1.18, "en": 5.2 },
+    { "txt": "y miramos hacia un futuro lleno de nuevas oportunidades.", "corte": [9.03, 12.22], "tempo": 1.18, "en": 7.4 },
+    { "txt": "Que el 2027 nos encuentre construyendo, creciendo y conectando juntos.", "corte": [13.17, 19.06], "tempo": 1.12, "en": 14.85, "g": 1.5, "cede": 1.7 },
+    { "txt": "De parte de todo el equipo de Interfaz,", "corte": [19.61, 22.36], "tempo": 1.12, "en": 22.4, "cede": 1.1 },
+    { "txt": "¡feliz Año Nuevo!", "corte": [22.89, 24.31], "tempo": 1.08, "en": 25.2, "g": 0.5, "cede": 1.1 }
+  ]
+}
