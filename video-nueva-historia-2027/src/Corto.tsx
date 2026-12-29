@@ -56,12 +56,12 @@ const Disuelve: React.FC<{ n: number; dur: number }> = ({ n, dur }) => {
 export const Corto: React.FC = () => (
   <AbsoluteFill style={{ backgroundColor: COLOR.noche }}>
     <Toma n={1} />
-    <Apertura n={2} en={4.8} dur={0.4} forma={estrella(420, 1312)} />
+    <Apertura n={2} en={4.8} dur={0.4} forma={estrella(427, 1318)} />
     <Apertura n={3} en={6.8} dur={0.3} forma={circulo(672, 540, 120)} />
     <Disuelve n={4} dur={0.05} />
     <Disuelve n={5} dur={0.25} />
     <Disuelve n={6} dur={0.12} />
-    <Apertura n={7} en={14.92} dur={0.34} forma={ventana(640, 1540, 74, 66)} />
+    <Apertura n={7} en={14.92} dur={0.34} forma={ventana(636, 1550, 60, 58)} />
     <Disuelve n={8} dur={0.17} />
     <Disuelve n={9} dur={0.35} />
     <FraseViva en={0.95} sale={4.55} top={112} lineas={["Cada año comienza", "con una oportunidad"]} />

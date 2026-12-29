@@ -96,7 +96,7 @@ export const CierreAnimado: React.FC<{ en: number }> = ({ en }) => {
   const s = useCurrentFrame() / fps;
   if (s < en) return null;
   const v = interpolate(s, [en, en + 0.85], [0, 1], { ...lim, easing: Easing.bezier(0.45, 0.05, 0.25, 1) });
-  const P0 = [612, 1500], P1 = [900, 900], P2 = [540, 300];
+  const P0 = [606, 1532], P1 = [900, 900], P2 = [540, 300];
   const x = (1 - v) ** 2 * P0[0] + 2 * v * (1 - v) * P1[0] + v * v * P2[0];
   const y = (1 - v) ** 2 * P0[1] + 2 * v * (1 - v) * P1[1] + v * v * P2[1];
   const abre = interpolate(s, [en + 0.74, en + 1.45], [0, 1], { ...lim, easing: suave });

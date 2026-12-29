@@ -158,6 +158,7 @@ def main():
     import tomas  # registra las demás
     t = time.time(); limpia(); f, k, dur = TOMAS[n if n in TOMAS else int(n)](float(a[9]) if len(a) > 9 else 1.6); print('escena', round(time.time() - t, 1), 's', flush=True)
     t0 = float(a[7]) if len(a) > 7 else 0.; t1 = float(a[8]) if len(a) > 8 else dur; bpy.context.scene.render.use_persistent_data = True; bpy.context.scene.cycles.seed = 7; bpy.context.scene.cycles.denoising_prefilter = 'FAST'; N = int(round(dur * 60)); paso_ = int(round(60 / fps)); fs = [i for i in range(0, N, paso_) if t0 - 1e-6 <= i / 60 < t1 - 1e-6][pa::to]
+    if os.environ.get('SOLO'): fs = [int(x) for x in open(os.environ['SOLO']).read().split()][pa::to]   # lista de intermedios.py
     for i in fs:
         rt = os.path.join(dest, f'{i:05d}.png')
         if os.path.exists(rt): continue

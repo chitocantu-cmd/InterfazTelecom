@@ -92,7 +92,7 @@ def toma3(res):
 
     def f(t):
         K.pon(vida(KP(t), t, 5, (.22, 1.45)), d, g); M = K.en_mano(1, .10, 0, .045); X = (K.en_mano(1).to_3x3() @ Vector((1, 0, 0))).normalized(); Z = (M.translation - (K.M @ Vector((0, 0, 1.55)))).normalized(); Mt = K.M.to_3x3().normalized().to_4x4(); Mt.translation = K.M @ Vector((.035, -.36, 1.045)); Mt = Mt @ Matrix.Rotation(math.radians(-58), 4, 'X') @ Matrix.Rotation(math.radians(4), 4, 'Y'); tb.matrix_world = Mt; br.matrix_world = Mt @ Matrix.Translation((0, .011, 0))
-        on = t >= .62 and not (.68 <= t < .73); tp.hide_render = on; e = 1. if on else 0.; lp.data.energy = 26 * e * sale(tramo(t, .6, .9)); bl.inputs['Emission Strength'].default_value = 6 if t > .5 else .3; w = suave(tramo(t, .50, .80)); bm_.inputs['Emission Strength'].default_value = .4 + 5 * w; lz.data.energy = 2 + 30 * w
+        on = t >= .62; tp.hide_render = on; e = 1. if on else 0.; lp.data.energy = 26 * e * sale(tramo(t, .6, .9)); bl.inputs['Emission Strength'].default_value = 6 if t > .5 else .3; w = suave(tramo(t, .50, .80)); bm_.inputs['Emission Strength'].default_value = .4 + 5 * w; lz.data.energy = 2 + 30 * w
         u = tramo(t, 1.02, 2.1); a = u * u * (3 - 2 * u); s = sale(tramo(t, 0, 1.2)); O = lerp((.62, -2.95, 1.60), (.50, -2.55, 1.52), s); A = lerp((.44, 1.6, 1.26), (.42, 1.6, 1.32), s); mueve_cam(cam, lerp(O, (0, 1.30, 1.80), a), lerp(A, (0, 2.9, 1.80), min(1, a * 1.5)), 34, lerp((.9, 1.6, 1.3), (0, 2.765, 1.8), a))
     return f, dict(exp=.05), 2.1
 

@@ -4,6 +4,7 @@ import sys, os, glob, subprocess, numpy as np, cv2
 cv2.setNumThreads(2); F = np.float32
 LOOK = {1: (1.08, 1.04, .22, .22), 2: (1.12, 1.05, .14, .22), 3: (1.06, 1.04, .18, .20), 4: (1.06, 1.05, .22, .22), 5: (1.06, 1.05, .26, .22), 6: (1.05, 1.03, .34, .22), 7: (1.0, 1.03, .34, .22), 8: (1.0, 1.0, .42, .22), 9: (1.12, 1.05, .08, .06)}
 ASTRO = {1: (110, 170, 235), 7: (150, 130, 110), 9: (120, 175, 235)}  # resplandor (BGR) del sol y la luna
+FUNDIDO = {3: (37, (.84, .66, .48, .32, .19, .09, .03))}  # la pantalla de la sala se enciende en ~0.1 s, sin destello
 W, H = 1080, 1920; MATRIZ = lambda s: np.array([[.213 + .787 * s, .715 - .715 * s, .072 - .072 * s], [.213 - .213 * s, .715 + .285 * s, .072 - .072 * s], [.213 - .213 * s, .715 - .715 * s, .072 + .928 * s]], F)
 dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); gris = lambda x: cv2.cvtColor(x, cv2.COLOR_BGR2GRAY)
 _g = {}
@@ -50,7 +51,9 @@ def main():
             for k in [k for k in hechos if k < i - 4]: del hechos[k]
         return hechos[i]
     for i in range(N):
-        x = suave(cuadro(i - 1), cuadro(i), cuadro(i + 1)); x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(F); x = limpia_borde(x); x = x + .45 * (x - cv2.GaussianBlur(x, (0, 0), 1.3)); x = np.clip(x @ M.T, 0, 255); x = np.clip((x - 127.5) * con + 127.5, 0, 255)
+        x = suave(cuadro(i - 1), cuadro(i), cuadro(i + 1))
+        if n in FUNDIDO and 0 < i - FUNDIDO[n][0] <= len(FUNDIDO[n][1]): q = FUNDIDO[n][1][i - FUNDIDO[n][0] - 1]; x = x * (1 - q) + lee(FUNDIDO[n][0]).astype(F) * q
+        x = cv2.resize(x, (W, H), interpolation=cv2.INTER_LANCZOS4).astype(F); x = limpia_borde(x); x = x + .45 * (x - cv2.GaussianBlur(x, (0, 0), 1.3)); x = np.clip(x @ M.T, 0, 255); x = np.clip((x - 127.5) * con + 127.5, 0, 255)
         p = cv2.resize(np.clip((x * .92 - 127.5) * 1.6 + 127.5, 0, 255), (W // 4, H // 4), interpolation=cv2.INTER_AREA); p = cv2.resize(cv2.GaussianBlur(p, (0, 0), 6.5), (W, H), interpolation=cv2.INTER_LINEAR); x += halo * p * (1 - x / 255)
         if n in ASTRO: b = np.clip((cv2.resize(x, (W // 8, H // 8), interpolation=cv2.INTER_AREA).min(2) - 236) / 14, 0, 1); b = np.minimum(cv2.GaussianBlur(b, (0, 0), 4) * 3, 1) * .55 + np.minimum(cv2.GaussianBlur(b, (0, 0), 15) * 2.5, 1) * .8; x += cv2.resize(b, (W, H), interpolation=cv2.INTER_LINEAR)[..., None] * np.array(ASTRO[n], F) * (1 - x / 255)
         x += (vc - x) * va
