@@ -1,0 +1,21 @@
+{
+  "name": "video-nueva-historia-2027",
+  "version": "1.0.0",
+  "description": "Interfaz · Una nueva historia · Año Nuevo 2027",
+  "license": "UNLICENSED",
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "cuadros": "for i in 1 2 3 4 5 6; do remotion still Cuadro-$i out/cuadros/Cuadro-$i.png; done"
+  }
+}

@@ -36,10 +36,11 @@ def petalos(C, N, tam, colores, nombre='petalos', rng=None, trans=.25, largo=1.3
     """Miles de hojitas dobladas en una sola malla. C centros, N normales."""
     rng = rng or np.random.default_rng(1); n = len(C); N = N / (np.linalg.norm(N, axis=1, keepdims=True) + 1e-9); N = N + rng.normal(0, .45, N.shape); N /= np.linalg.norm(N, axis=1, keepdims=True)
     T = np.cross(N, rng.normal(size=N.shape)); T /= np.linalg.norm(T, axis=1, keepdims=True); B = np.cross(N, T); s = tam * rng.uniform(.65, 1.25, (n, 1)); L = s * largo
-    V = np.stack([C - T * L * .5, C - B * s * .42 + N * s * .16, C + T * L * .5 + N * s * .10, C + B * s * .42 + N * s * .16, C - N * s * .02], 1).reshape(-1, 3)
-    i = np.arange(n)[:, None] * 5; F3 = np.concatenate([i + [0, 1, 4], i + [1, 2, 4], i + [2, 3, 4], i + [3, 0, 4]]).astype(np.int32)
+    # pétalo: base angosta, panza redonda y punta; doblado por la nervadura
+    forma = [(-.52, 0, 0), (-.28, .27, .10), (.06, .40, .17), (.34, .25, .15), (.58, 0, .12), (.34, -.25, .15), (.06, -.40, .17), (-.28, -.27, .10), (.05, 0, -.02)]; q = len(forma)
+    V = np.stack([C + T * L * a + B * s * b + N * s * h for a, b, h in forma], 1).reshape(-1, 3); i = np.arange(n)[:, None] * q; F3 = np.concatenate([i + [k, (k + 1) % (q - 1), q - 1] for k in range(q - 1)]).astype(np.int32)
     me = bpy.data.meshes.new(nombre); me.vertices.add(len(V)); me.vertices.foreach_set('co', V.astype(np.float32).ravel()); me.loops.add(F3.size); me.loops.foreach_set('vertex_index', F3.ravel()); me.polygons.add(len(F3)); me.polygons.foreach_set('loop_start', np.arange(0, F3.size, 3, dtype=np.int32)); me.update(calc_edges=True)
-    k = np.array([hx(c)[:3] for c in colores])[rng.integers(0, len(colores), n)] * rng.uniform(.75, 1.2, (n, 1)); col = np.ones((n * 5, 4), np.float32); col[:, :3] = np.repeat(k, 5, 0); a = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', col.ravel())
+    k = np.array([hx(c)[:3] for c in colores])[rng.integers(0, len(colores), n)] * rng.uniform(.75, 1.2, (n, 1)); col = np.ones((n * q, 4), np.float32); col[:, :3] = np.repeat(k, q, 0); a = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', col.ravel())
     me.materials.append(mat('petalo', attr=True, rug=.65, sss=0)); _M['petalo'].node_tree.nodes['Principled BSDF'].inputs['Transmission Weight'].default_value = 0
     o = bpy.data.objects.new(nombre, me); bpy.context.scene.collection.objects.link(o); return o
 
@@ -60,8 +61,8 @@ def ventana(o, ex, ez, w, h, m_vidrio, marco='#f5ead4', reja=None, ny=None, repi
     """o: centro; ex: eje horizontal unitario; la normal hacia fuera es ny."""
     ex, ez, ny = Vector(ex), Vector(ez), Vector(ny); o = Vector(o); rz = math.degrees(math.atan2(ex.y, ex.x)); mm = liso(marco, .7, grano=.3, esc=40)
     bloque(o - ny * .01, (w, .03, h), m_vidrio, .004, rz)
-    for s in (-1, 1): bloque(o + ex * s * w / 2 + ny * .03, (.07, .09, h + .14), mm, .012, rz); bloque(o + ez * s * h / 2 + ny * .03, (w + .14, .09, .07), mm, .012, rz)
-    bloque(o + ny * .025, (.035, .05, h), mm, .008, rz); bloque(o + ny * .025, (w, .05, .035), mm, .008, rz)
+    for s in (-1, 1): bloque(o + ex * s * w / 2 + ny * .03, (.07, .09, h + .14), mm, .012, rz); bloque(o + ez * s * h / 2 + ny * .03, (w + .152, .104, .076), mm, .012, rz)
+    bloque(o + ny * .025, (.035, .05, h), mm, .008, rz); bloque(o + ny * .025, (w, .056, .035), mm, .008, rz)
     if repisa: bloque(o - ez * (h / 2 + .07) + ny * .08, (w + .26, .2, .06), mm, .015, rz)
     if reja:
         for i in range(6): p = o + ex * ((i / 5 - .5) * w * .94) + ny * .10; cil(p - ez * h * .5, p + ez * h * .5, .009, liso(reja, .5))
@@ -90,7 +91,7 @@ def tinaco(a, c='#2a2a2e', k=1.0):
 
 
 # Perfil del Cerro de la Silla visto desde la ciudad: pico Norte y Antena, la silla, pico Sur y La Virgen
-SILLA = np.array([(-1.25, .02), (-1, .10), (-.78, .22), (-.58, .36), (-.45, .52), (-.36, .67), (-.285, .80), (-.24, .915), (-.215, .90), (-.175, .985), (-.15, .955), (-.115, 1.0), (-.085, .90), (-.055, .79), (-.015, .70), (.035, .655), (.085, .665), (.13, .735), (.165, .83), (.195, .895), (.225, .885), (.265, .80), (.31, .68), (.37, .575), (.43, .545), (.475, .575), (.51, .53), (.60, .40), (.74, .27), (.92, .15), (1.1, .07), (1.3, .02)])
+SILLA = np.array([(-1.25, .03), (-1.05, .12), (-.86, .24), (-.70, .37), (-.57, .50), (-.47, .61), (-.40, .72), (-.345, .81), (-.305, .90), (-.28, .885), (-.245, .965), (-.215, .945), (-.18, 1.0), (-.15, .965), (-.115, .90), (-.07, .84), (-.02, .80), (.035, .785), (.09, .80), (.135, .845), (.17, .905), (.20, .945), (.235, .93), (.275, .87), (.33, .77), (.40, .68), (.465, .655), (.51, .675), (.55, .64), (.64, .51), (.76, .37), (.92, .22), (1.1, .10), (1.3, .03)])
 
 
 def cerro(cx, cy, ancho, alto, z=0, col=('#2f4a3c', '#6d7f63', '#8b7f78'), perfil=SILLA, semilla=3, ny=130, nx=420, prof=.55, rug=1.0):
@@ -193,14 +194,14 @@ def cajaherr(c, rz=0, k=1.0):
     cil(T(-.115, 0, .318), T(.115, 0, .318), .016 * k, liso('#2a211c', .6))
 
 
-def bruma(color, d0, d1, maxi=.85, excepto=()):
+def bruma(color, d0, d1, maxi=.85, excepto=(), fza=1.0):
     """Aire: todo lo lejano se mezcla con el color del cielo."""
     for m in bpy.data.materials:
         if not m.use_nodes or m.name in excepto: continue
         N, L = m.node_tree.nodes, m.node_tree.links; o = next((n for n in N if n.type == 'OUTPUT_MATERIAL'), None); b = o and o.inputs['Surface'].links
         if not b: continue
         sh = b[0].from_socket; c = N.new('ShaderNodeCameraData'); r = N.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = d0; r.inputs['From Max'].default_value = d1; r.inputs['To Max'].default_value = maxi; r.interpolation_type = 'SMOOTHSTEP'; L.new(c.outputs['View Distance'], r.inputs['Value'])
-        e = N.new('ShaderNodeEmission'); e.inputs['Color'].default_value = hx(color); lp = N.new('ShaderNodeLightPath'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(r.outputs['Result'], mu.inputs[0]); L.new(lp.outputs['Is Camera Ray'], mu.inputs[1]); x = N.new('ShaderNodeMixShader'); L.new(mu.outputs[0], x.inputs[0]); L.new(sh, x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs['Surface'])
+        e = N.new('ShaderNodeEmission'); e.inputs['Color'].default_value = hx(color); e.inputs['Strength'].default_value = fza; lp = N.new('ShaderNodeLightPath'); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; L.new(r.outputs['Result'], mu.inputs[0]); L.new(lp.outputs['Is Camera Ray'], mu.inputs[1]); x = N.new('ShaderNodeMixShader'); L.new(mu.outputs[0], x.inputs[0]); L.new(sh, x.inputs[1]); L.new(e.outputs[0], x.inputs[2]); L.new(x.outputs[0], o.inputs['Surface'])
 
 
 def calle(noche=False):
@@ -209,14 +210,16 @@ def calle(noche=False):
     m = muro('#a58d78', esc=9, grano=1.0); nt = m.node_tree; vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 5.5; vo.feature = 'DISTANCE_TO_EDGE'; tc = nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(tc.outputs['Object'], vo.inputs['Vector']); r = nt.nodes.new('ShaderNodeMapRange'); r.inputs['From Max'].default_value = .07; nt.links.new(vo.outputs['Distance'], r.inputs['Value']); bu = nt.nodes.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = .03; bu.inputs['Strength'].default_value = .9; nt.links.new(r.outputs['Result'], bu.inputs['Height']); nt.links.new(bu.outputs['Normal'], nt.nodes['Principled BSDF'].inputs['Normal'])
     X = np.linspace(-14, 14, 40); Y = np.linspace(-6, 60, 120); P = np.stack(np.meshgrid(X, Y, indexing='ij'), -1); z = -np.maximum(P[..., 1] - 3.2, 0) ** 1.25 * .085; rejilla('calle', np.concatenate([P, z[..., None]], -1).astype(np.float32), P * .1, m); baja = lambda y: -max(y - 3.2, 0) ** 1.25 * .085
     # casa principal: se arma mirando a −X y luego se gira para que la puerta mire a la cámara
-    antes = set(bpy.data.objects); x0 = 1.18; w = muro('#e58b3f'); y0, y1, dz = 0, .94, 2.0; izq, alt = .24, 2.62
+    antes = set(bpy.data.objects); x0 = 1.18; w = muro('#e58b3f'); y0, y1, dz = 0, .94, 1.90; izq, alt = .24, 2.42
     bloque((x0 + 1.7, y0 - 1.6, alt / 2), (3.4, 3.2, alt), w, .04); bloque((x0 + 1.7, y1 + izq / 2, alt / 2), (3.4, izq, alt), w, .04); bloque((x0 + .16, (y0 + y1) / 2, (dz + alt) / 2), (.32, y1 - y0 + .1, alt - dz), w, .02); bloque((x0 + 1.7, (y1 + izq - 3.2) / 2, alt + .07), (3.56, 3.2 + y1 + izq + .16, .16), muro('#f3e4c8'), .05)
     for y, L in ((y0 - 1.6, 3.2), (y1 + izq / 2, izq)): bloque((x0 - .015, y, .34), (.08, L + .03, .68), muro('#a83a2c'), .02)
     mc = muro('#f6e8cc', grano=.4)
     for y in (y0 - .02, y1 + .02): bloque((x0 - .03, y, dz / 2 + .05), (.16, .12, dz + .1), mc, .02)
     bloque((x0 - .03, (y0 + y1) / 2, dz + .07), (.18, y1 - y0 + .30, .15), mc, .025)
-    bloque((x0 + 2.2, .5, 1.4), (.1, 2.0, 2.8), muro('#f0c98a'), 0); bloque((x0 + 1.1, .5, .07), (2.4, 1.1, .14), liso('#8a4f2c', .5, var=.12), 0); bloque((x0 + 1.1, .5, 2.3), (2.3, 1.2, .08), muro('#f6dfb2'), 0)
+    bloque((x0 + 2.2, .30, 1.2), (.1, 1.6, 2.2), muro('#f0c98a'), 0); bloque((x0 + 1.1, .5, .07), (2.4, 1.1, .14), liso('#8a4f2c', .5, var=.12), 0); bloque((x0 + 1.1, .5, 2.3), (2.3, 1.2, .08), muro('#f6dfb2'), 0)
     for yy, cc in ((.30, '#e9b45c'), (.62, '#d9574a')): bloque((x0 + 2.12, yy, 1.50), (.03, .24, .32), liso('#7a3b22', .5), .01); bloque((x0 + 2.10, yy, 1.50), (.03, .19, .27), liso(cc, .6), .005)
+    for xx, zz, a, b, cc in ((.62, 1.42, .26, .34, '#2f5fa8'), (.98, 1.52, .20, .20, '#d9574a'), (1.38, 1.40, .30, .24, '#e2a93b')): bloque((x0 + xx, .012, zz), (a, .03, b), liso('#6b3a20', .5), .01); bloque((x0 + xx, .028, zz), (a - .07, .02, b - .07), liso('#f3e4c8', .7), .004); bloque((x0 + xx, .040, zz), (a - .13, .012, b - .13), liso(cc, .7), .003)
+    bloque((x0 + 1.75, .12, .50), (.55, .24, .72), liso('#7a4a2a', .5, var=.12, grano=.2, esc=30), .02); maceta((x0 + 1.72, .12, .86), .08, alto=1.4, flor=('#f4b23c', '#ee8434'), s=77)
     pt = liso('#2f6f73', .5, var=.08, grano=.3, esc=40); bloque((x0 + .05 + .44, y1 - .05, dz / 2 + .10), (.90, .06, dz - .06), pt, .012)
     for zz in (.62, 1.44): bloque((x0 + .49, y1 - .09, zz + .06), (.60, .03, .58), liso('#276063', .5), .012)
     cil((x0 + .86, y1 - .08, 1.04), (x0 + .86, y1 - .15, 1.04), .028, liso('#e2a93b', .25, metal=1))
@@ -229,8 +232,50 @@ def calle(noche=False):
     for o in set(bpy.data.objects) - antes: o.matrix_world = G @ o.matrix_world
     # barrio en bajada
     cs = ['#d9574a', '#f0b64e', '#4f8f93', '#f2dcb4', '#c9784f', '#7e97b8', '#e79a5e', '#b84a55', '#e8c99a']
-    for i, (x, y, w_, d, h) in enumerate([(3.2, 4.9, 3.6, 3.4, 4.6), (3.6, 8.6, 4, 3.6, 3.6), (3.3, 12.6, 3.6, 4, 5.6), (3.9, 17, 4, 4.2, 4.2), (4.2, 22, 4, 5, 6)]): casita(x - 1.05, y, w_, d, 3.2 + .3 * (i % 3) + .4, cs[(i * 2 + 1) % 9], -1, noche, 10 + i, baja(y) - .4)
+    for i, (x, y, w_, d, h) in enumerate([(3.2, 4.9, 3.6, 3.4, 4.6), (3.6, 8.6, 4, 3.6, 3.6), (3.3, 12.6, 3.6, 4, 5.6), (3.9, 17, 4, 4.2, 4.2), (4.2, 22, 4, 5, 6)]): casita(x - .1, y, w_, d, 3.2 + .3 * (i % 3) + .4, cs[(i * 2 + 1) % 9], -1, noche, 10 + i, baja(y) - .4)
     for i, (x, y, w_, d, h) in enumerate([(-3.7, 2.6, 3.4, 3.4, 3.5), (-3.9, 6.4, 3.6, 3.6, 5.4), (-3.6, 10.4, 3.4, 3.8, 3.4), (-3.9, 14.6, 4, 4, 5.8), (-4.1, 19.5, 4, 5, 4)]): casita(x + .1, y, w_, d, 3.0 + .35 * (i % 3) + .4, cs[(i * 2) % 9], 1, noche, 30 + i, baja(y) - .4)
     for i in range(9): maceta((-1.7 if i % 2 else .28, 2.6 + 1.7 * i, baja(2.6 + 1.7 * i)), .15, alto=1 + (i % 3) * .5, flor=(('#e23c50', '#f07a86'), ('#f4b23c', '#ee8434'), None)[i % 3], s=50 + i)
     # ciudad en el valle y cerro
     ciudad(-95, 95, 48, 260, 1500, 24, z=-17, noche=noche, base=1.9, semilla=8); bloque((0, 300, -18.5), (1200, 560, 3), liso('#7f8a6a' if not noche else '#1d2740', .95), 0)
+
+
+SIERRA = np.array([(-1.25, .30), (-1.05, .42), (-.92, .55), (-.80, .62), (-.70, .57), (-.60, .74), (-.52, .86), (-.46, .80), (-.38, .70), (-.30, .82), (-.22, .97), (-.16, 1.0), (-.08, .86), (0, .74), (.10, .80), (.18, .93), (.25, .90), (.34, .72), (.46, .64), (.58, .70), (.68, .60), (.82, .46), (1, .36), (1.3, .25)])
+
+
+def fuego(c, r, colores, n=70, semilla=0, cae=.16, grueso=.012, dentro=.26, fza=2.6):
+    """Fuego artificial como flor de papel: trazos curvos que nacen del centro y se vencen con la gravedad."""
+    g = np.random.default_rng(semilla); V, F4, C = [], [], []; phi = math.pi * (3 - math.sqrt(5)); k = [np.array(hx(x)[:3]) for x in colores]; ns = 9
+    for i in range(n):
+        z = 1 - 2 * (i + .5) / n; q = math.sqrt(1 - z * z); d = np.array([q * math.cos(phi * i), q * math.sin(phi * i), z]) + g.normal(0, .05, 3); L = r * g.uniform(.86, 1.06); col = k[int(g.integers(len(k)))]
+        T = np.linspace(dentro, 1, ns); P = np.array([d * L * t + np.array([0, 0, -cae * r * t ** 2.4]) for t in T]) + np.asarray(c); w = r * grueso * np.sin(np.pi * np.clip((T - dentro) / (1 - dentro), 0, 1) ** .6 * .94 + .08); w[-2:] = r * grueso * 1.5, r * grueso * .3
+        b = len(V)
+        for j in range(ns):
+            for a in range(4): V.append(P[j] + w[j] * np.array([math.cos(a * math.pi / 2), 0, math.sin(a * math.pi / 2)])); C.append(col * (.35 + .95 * T[j] ** 1.5))
+        F4 += [[b + j * 4 + a, b + j * 4 + (a + 1) % 4, b + j * 4 + 4 + (a + 1) % 4, b + j * 4 + 4 + a] for j in range(ns - 1) for a in range(4)]
+    me = bpy.data.meshes.new('fuego'); me.from_pydata(np.array(V).tolist(), [], F4); at = me.color_attributes.new('col', 'FLOAT_COLOR', 'POINT'); cc = np.ones((len(V), 4), np.float32); cc[:, :3] = C; at.data.foreach_set('color', cc.ravel()); m = mat('fuego', attr=True); nt = m.node_tree; b = nt.nodes['Principled BSDF']; nt.links.new(next(x for x in nt.nodes if x.type == 'ATTRIBUTE').outputs['Color'], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = fza; b.inputs['Base Color'].default_value = (0, 0, 0, 1)
+    me.materials.append(m); o = bpy.data.objects.new('fuego', me); bpy.context.scene.collection.objects.link(o); return o
+
+
+def perro(donde, giro=0, k=1.0, mira=(0, -14, 0), col='#c98a52', res=1.0):
+    """Canelo, el perro de la casa: sentado, orejas caídas, collar rojo."""
+    M = Matrix.Translation(donde) @ Matrix.Rotation(math.radians(giro), 4, 'Z') @ Matrix.Scale(k, 4); H = .0055 * res; base_, cla, osc = (np.array(hx(c)[:3], F) for c in (col, '#f4e6cf', '#6b4024')); Rh = rot(*mira); ch = v(0, -.10, .50); q_ = lambda P: (P - ch) @ Rh
+    def cu(P):
+        d = elip(P, (0, .07, .14), (.115, .14, .13)); d = smin(d, caps(P, (0, .02, .20), (0, -.07, .36), .092, .072), .06); d = smin(d, caps(P, (0, -.07, .36), ch, .062, .06), .04)
+        for s in (-1, 1): d = smin(d, caps(P, (s * .055, -.10, .26), (s * .055, -.125, .045), .036, .028), .03); d = smin(d, elip(P, (s * .055, -.148, .026), (.032, .046, .026)), .02); d = smin(d, elip(P, (s * .115, .03, .09), (.050, .10, .085)), .03); d = smin(d, elip(P, (s * .13, -.07, .026), (.034, .058, .026)), .02)
+        return smin(d, tubo(P, [v(0, .19, .06), v(.05, .27, .08), v(.12, .28, .16)], [.030, .024, .012], .02), .03)
+    out = [malla('perro', cu, (-.3, -.3, -.02), (.3, .4, .55), H, mat('perro', attr=True, rug=.85, sheen=.3, grano=.5, esc=70), lambda P: mix(np.repeat(base_[None], len(P), 0), cla, (paso(.05, .10, np.sqrt(P[:, 0] ** 2 + (P[:, 1] + .16) ** 2 + (P[:, 2] - .27) ** 2) * -1 + .17) + paso(.07, .03, P[:, 2]))[:, None].clip(0, 1)), M)]
+    def ca(P):
+        q = q_(P); d = elip(q, (0, .01, .03), (.108, .105, .10)); d = smin(d, elip(q, (0, -.105, -.015), (.058, .072, .046)), .04); d = resta(d, tubo(q, [v(-.045, -.120, -.036), v(0, -.165, -.050), v(.045, -.120, -.036)], [.004, .006, .004]), .008); return d
+    out.append(malla('perroc', ca, ch - .24, ch + .24, H * .8, mat('perro', attr=True), lambda P: mix(np.repeat(base_[None], len(P), 0), cla, paso(.02, -.03, np.minimum(elip(q_(P), (0, -.12, -.015), (.055, .07, .05)), np.sqrt((q_(P)[:, 0] / .7) ** 2 + (q_(P)[:, 1] + .09) ** 2 + ((q_(P)[:, 2] - .08) * .6) ** 2) - .03))[:, None]), M))
+    for s in (-1, 1): out.append(malla('oreja', lambda P: elip(q_(P), (s * .108, .012, .02), (.020, .045, .075), rot(0, 0, s * 14)), ch - .24, ch + .24, H * .8, mat('oreja', hx('#7a4826'), .85, sheen=.3), None, M))
+    for s in (-1, 1):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=16); o = bpy.context.object; bpy.ops.object.shade_smooth(); o.data.materials.append(mat('ojop', hx('#1a0f0a'), .08, coat=1)); c = ch + Rh @ v(s * .042, -.083, .045); o.matrix_world = M @ base(c, Rh[:, 0], Rh[:, 1], Rh[:, 2], .019); b = c + Rh @ v(.006, -.017, .008); bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8); o = bpy.context.object; o.data.materials.append(mat('brillo', emis=(1, 1, 1, 1), fuerza=2.2)); o.matrix_world = M @ base(b, Rh[:, 0], Rh[:, 1], Rh[:, 2], .0045)
+    out.append(malla('nariz', lambda P: elip(q_(P), (0, -.176, .008), (.022, .016, .016)), ch - .25, ch + .2, H * .6, mat('ojop'), None, M)); out.append(malla('collar', lambda P: toro(P, (0, -.075, .385), .070, .013, (0, -.35, 1)), v(-.12, -.2, .3), v(.12, .06, .46), H * .7, mat('liga', hx('#d10a14'), .5), None, M)); return out
+
+
+def torre(a, b, lado=.30, r=.022, m=None, paso_=.45):
+    """Estructura de escenario (truss) de sección cuadrada entre a y b."""
+    a, b = Vector(a), Vector(b); m = m or liso('#d5d2ca', .35, metal=.55); d = (b - a).normalized(); u = d.cross(Vector((0, 1, 0)) if abs(d.y) < .9 else Vector((1, 0, 0))).normalized(); w = d.cross(u); L = (b - a).length; n = max(2, round(L / paso_)); K = [(u * i + w * j) * lado / 2 for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    for k in K: cil(a + k, b + k, r, m, n=10)
+    for i in range(n):
+        for q in range(4): cil(a + d * L * i / n + K[q], a + d * L * (i + 1) / n + K[(q + 1) % 4] if i % 2 == 0 else a + d * L * (i + 1) / n + K[q - 1], r * .5, m, n=6)

@@ -147,7 +147,7 @@ def cabello(p, S, bruto, cara_y, res, mp, pelo, cana, zc):
         if t == 'raya':
             for k in range(4): d = smin(d, tubo(P, [v(.42, -.74 + .16 * k, .98), v(.0, -1.0 + .2 * k, 1.13), v(-.52, -.86 + .2 * k, .86), v(-.84, -.42 + .2 * k, .52)], [.06, .15, .14, .05], .05), .07)
         if t == 'coletas':
-            for k in range(-2, 3): x = k * .17; d = smin(d, tubo(P, [v(x * .5, -.55, 1.08), v(x * 1.1, cara_y(x, .88) - .07, .88), v(x * 1.5, cara_y(x * 1.4, .68) - .05, .68 + .02 * abs(k))], [.12, .10, .03], .05), .045)
+            for k in range(-2, 3): x = k * .17; d = smin(d, tubo(P, [v(x * .5, -.52, .97), v(x * 1.1, cara_y(x, .88) - .07, .88), v(x * 1.5, cara_y(x * 1.4, .68) - .05, .68 + .02 * abs(k))], [.08, .10, .03], .05), .045)
             for s in (-1, 1):
                 for k in range(5):
                     a = k * 1.256; o = v(s * .06 * math.cos(a), .10 * math.sin(a), 0); d = smin(d, tubo(P, [v(s * 1.06, .22, .30) + o * .5, v(s * 1.36, .18, .12) + o * 1.5, v(s * 1.42, .12, -.30) + o * 1.5, v(s * 1.30, .06, -.68) + o * .3], [.09, .17, .16, .03], .06), .05)
@@ -155,12 +155,12 @@ def cabello(p, S, bruto, cara_y, res, mp, pelo, cana, zc):
             for s in (-1, 1):
                 for k in range(6):
                     y = -.42 + .24 * k; d = smin(d, tubo(P, [v(s * (.86 + .05 * min(k, 3)), y * .8, .1), v(s * (1.0 - .02 * k), y * .85, -.55), v(s * (.92 - .10 * k), y * .8 + .06, -1.05), v(s * (.86 - .13 * k), y * .7 + .04, -1.42 - .04 * k)], [.13, .18, .19, .06], .08), .09)
-                d = smin(d, tubo(P, [v(s * .06, -.62, 1.10), v(s * .54, cara_y(s * .52, .80) - .06, .82), v(s * .86, -.50, .28), v(s * .95, -.36, -.3)], [.10, .13, .11, .06], .06), .07)
+                d = smin(d, tubo(P, [v(s * .06, -.56, .97), v(s * .54, cara_y(s * .52, .80) - .06, .82), v(s * .86, -.50, .28), v(s * .95, -.36, -.3)], [.07, .13, .11, .06], .06), .07)
         if t == 'bob':
-            for k in range(6): d = smin(d, tubo(P, [v(.40, -.55, 1.06), v(.27 - .17 * k, cara_y(.2 - .16 * k, .88) - .07, .90), v(.14 - .21 * k, cara_y(max(.12 - .19 * k, -.8), .66) - .05, .68 - .03 * k)], [.12, .10, .03], .05), .045)
+            for k in range(6): d = smin(d, tubo(P, [v(.36, -.50, .97), v(.27 - .17 * k, cara_y(.2 - .16 * k, .88) - .07, .90), v(.14 - .21 * k, cara_y(max(.12 - .19 * k, -.8), .66) - .05, .68 - .03 * k)], [.12, .10, .03], .05), .045)
         if t == 'chongo':
-            q = P - v(0, .66, 1.10); d = smin(d, elip(P, (0, .66, 1.10), (.40, .36, .33)) - .022 * np.sin(np.sqrt((q * q).sum(1) - np.minimum(q @ v(0, .5, .86), 9) ** 2 + 1e-6) * 34 + np.arctan2(q[:, 0], q[:, 1])), .06)
-            for s in (-1, 1): d = smin(d, tubo(P, [v(0, -.60, 1.07), v(s * .45, -.62, .86), v(s * .84, -.28, .46), v(s * .86, .25, .30)], [.09, .13, .11, .06], .05), .06)
+            q = (P - v(0, .74, 1.00)) @ rot(0, -48, 0); an = np.arctan2(q[:, 0], q[:, 1]); d = smin(d, elip(q, (0, 0, 0), (.40, .40, .30)) - .016 * np.sin(an * 2 + np.sqrt(q[:, 0] ** 2 + q[:, 1] ** 2) * 30), .05)
+            for s in (-1, 1): d = smin(d, tubo(P, [v(0, -.55, .97), v(s * .45, -.62, .86), v(s * .84, -.28, .46), v(s * .86, .25, .30)], [.07, .13, .11, .06], .05), .06)
         return d
     out.append(malla('pelo', f, lo, hi, res * 1.15, mp, col, S))
     if t == 'coletas':
@@ -227,6 +227,12 @@ def mano(o, d, n, lado, curl=.35, pulgar=.4, abre=.25, k=1.0):
 
 
 # ── cuerpo ───────────────────────────────────────────────────────────────────
+def lunares(m, c, esc, r):
+    if 'lun' in m: return
+    m['lun'] = 1; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; de = b.inputs['Base Color'].links[0].from_socket; t = N.new('ShaderNodeTexCoord'); vo = N.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = esc; vo.inputs['Randomness'].default_value = .35; L.new(t.outputs['Object'], vo.inputs['Vector'])
+    k = N.new('ShaderNodeMapRange'); k.inputs['From Min'].default_value = r; k.inputs['From Max'].default_value = r + .03; k.inputs['To Min'].default_value = 1; k.inputs['To Max'].default_value = 0; L.new(vo.outputs['Distance'], k.inputs['Value']); x = N.new('ShaderNodeMix'); x.data_type = 'RGBA'; L.new(k.outputs['Result'], x.inputs[0]); L.new(de, x.inputs[6]); x.inputs[7].default_value = hx(c); L.new(x.outputs[2], b.inputs['Base Color'])
+
+
 def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
     """pose en coordenadas del personaje (mira a −Y, +X es su izquierda), en medidas de adulto; giro en grados."""
     p = PERS[quien]; p = p if not cambios else {**p, **cambios}; esc = p['esc']; g = pose.get; H = .0052 * res; out = []
@@ -278,7 +284,7 @@ def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
             q = loc(P); r_ = np.sqrt(q[:, 0] ** 2 + (q[:, 1] + .008) ** 2); z = .435 + .22 * (q[:, 1] + .03); d = np.maximum(np.abs(r_ - r - .30 * (z + .02 - q[:, 2])) - .0055, np.abs(q[:, 2] - z) - .027); return smax(d, .020 - np.abs(q[:, 0]) - .55 * np.maximum(z + .01 - q[:, 2], 0) - (q[:, 1] > 0), .008) - .003
         out.append(malla(nm, f, cue - .19, cue + .19, H * .7, m, None, M))
 
-    def parche(z0=.315, x0=.088, an=.098):
+    def parche(z0=.315, x0=.088, an=.098, atras=False):
         """Logotipo oficial sobre un parche crema bordado, siguiendo la curva del pecho."""
         al_ = an * 247 / 800; f = lambda P: torso(P, .0245)
         for off, w, h_, m, uvm in ((0, an * 1.22, al_ * 1.75, tela('parche', CREMA), False), (.0022, an, al_, mat('logo', img=LOGO, rug=.6), True)):
@@ -287,12 +293,12 @@ def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
                 for j, b in enumerate(B):
                     if not uvm: b_ = b; esq = max(0, abs(a) - .44) / .06; b_ = np.clip(b, -.5 + .10 * esq ** 2, .5 - .10 * esq ** 2)
                     else: b_ = b
-                    q = np.array([x0 + a * w, -.45, z0 + b_ * h_], F)
+                    sg = -1 if atras else 1; q = np.array([x0 + sg * a * w, -.45 * sg, z0 + b_ * h_], F)
                     for _ in range(30):
                         dd = f((pel + Rt @ q)[None])[0]
                         if dd < .0004: break
-                        q[1] += dd * .8
-                    X0[i, j] = pel + Rt @ (q + v(0, -.0012 - off, 0)); UV[i, j] = (a + .5, b + .5)
+                        q[1] += sg * dd * .8
+                    X0[i, j] = pel + Rt @ (q + v(0, -(.0012 + off) * sg, 0)); UV[i, j] = (a + .5, b + .5)
             out.append(rejilla('parche', X0, UV, m, M))
     if ropa == 'uniforme':
         mc = tela('camisola', '#ead9bb'); mch = tela('chaleco', ROJO, grano=.35); mpn = tela('pantalon', '#233356', esc=340)
@@ -310,7 +316,9 @@ def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
             q = loc(P); d = np.maximum(torso(P, .0285), -torso(P, .02)); d = np.maximum(d, np.abs(q[:, 2] - .165) - .015)
             for s in (1, -1): d = resta(d, caps(P, hombro[s], codo[s], .086, .075), .004)
             return resta(d, np.where(q[:, 1] < 0, np.abs(q[:, 0]) - .006, 1.), .002)
-        out.append(malla('franja', franja, tl, th, H * .72, mat('reflejo', hx('#e9e4d6'), .32, metal=.25, grano=.3, esc=500), None, M)); parche()
+        out.append(malla('franja', franja, tl, th, H * .72, mat('reflejo', hx('#e9e4d6'), .32, metal=.25, grano=.3, esc=500), None, M)); parche(); parche(.30, 0, .20, True)
+        if g('estrella'):
+            import escenario; Q = Rt @ rot(0, -8, 10); o = escenario.estrella((0, 0, 0), .058, Q); c = pel + Rt @ v(.092, -.170 - .045 * pz, .118); o.matrix_world = M @ Matrix.Translation([float(x) for x in c]); out.append(o)
         if p.get('barba') is None or True: out.append(malla('cinturon', lambda P: np.maximum(np.maximum(torso(P, .0215), -torso(P, .004)), np.abs(ab(P, -.092)) - .018), tl, th, H * .8, mat('cuero', hx('#5a321c'), .5, grano=.4, esc=120, var=.15), None, M))
         s = -1; b0 = pel + X * s * .185 * (.95 + .1 * pz) - U * .15; out.append(malla('bolsa', lambda P: caja(P, b0, (.036, .062, .065), .022, Rt), b0 - .14, b0 + .14, H, mat('cuero', hx('#5a321c'), .5), None, M))
         for k, c in ((-.03, ROJO), (.005, ORO), (.035, '#33404f')): out.append(malla('mango', lambda P: caps(P, b0 + U * .05 + Y * k, b0 + U * .118 + Y * k * 1.15, .0105, .0125), b0 - .2, b0 + .2, H * .7, mat('mango' + c, hx(c), .4), None, M))
@@ -318,23 +326,27 @@ def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
         mt = tela('saco', '#2b4478', esc=320, grano=.3); mc = tela('camisab', '#f4eee1', grano=.2); mpn = tela('pantalong', '#3d3a3f', esc=320, grano=.3)
         out.append(malla('camisa', lambda P: smax(torso(P, .006), -ab(P, -.05), .01), tl, th, H, mc, None, M)); cuello_camisa('cuelloc', mc)
         def sc(P):
-            q = loc(P); d = smin(torso(P, .022), np.minimum(brazo(P, 1, .070, .058, .049, .003), brazo(P, -1, .070, .058, .049, .003)), .03); d = np.maximum(d, -torso(P, .008) if False else d); d = resta(d, np.where(q[:, 1] < .02, caps(q, (0, -.15, .48), (0, -.22, .09), .088, .006), 1.), .008); return smax(d, -.17 - q[:, 2], .01)
+            q = loc(P); br = np.minimum(*[np.maximum(brazo(P, s, .070, .060, .054, .003), (P - mun[s]) @ uni(mun[s] - codo[s]) + .034) for s in (1, -1)]); d = smin(smin(torso(P, .022), elip(q, (0, .004, -.10), (.186 * hom, .150 + .02 * pz, .20)), .07), br, .03); d = resta(d, np.where(q[:, 1] < .02, caps(q, (0, -.15, .48), (0, -.22, .11), .100, .010), 1.), .008); d = resta(d, np.where((q[:, 1] < 0) & (q[:, 2] < .10), np.abs(q[:, 0] + .006) - .0025 - .10 * np.maximum(-.02 - q[:, 2], 0), 1.), .006); return smax(d, -.17 - q[:, 2], .006)
+        for s in (1, -1): u = uni(mun[s] - codo[s]); out.append(malla('punoc', lambda P: np.maximum(caps(P, mun[s] - u * .07, mun[s] - u * .006, .046), (P - mun[s]) @ u + .012) - .002, mun[s] - .15, mun[s] + .1, H * .8, mc, None, M))
+        out.append(malla('corbata', lambda P: np.maximum(np.maximum(torso(P, .017), -torso(P, .004)), np.maximum(np.abs(loc(P)[:, 0]) - np.interp(loc(P)[:, 2], [.10, .36, .395, .425], [.034, .020, .014, .024]), np.maximum(loc(P)[:, 1], np.abs(loc(P)[:, 2] - .26) - .165))) - .002, tl, th, H * .7, tela('corbata', NARANJA, grano=.2), None, M))
+        for z in (.045, -.03): q0 = v(.016, -.40, z); d0 = torso((pel + Rt @ q0)[None], .026)[0]; b0 = pel + Rt @ (q0 + v(0, d0, 0)); out.append(malla('botons', lambda P: elip(P, b0, (.011, .007, .011), Rt), b0 - .03, b0 + .03, H * .5, mat('botons', hx('#16233f'), .4), None, M))
         out.append(malla('saco', sc, ml - v(0, 0, .05), mh, H * .85, mt, None, M))
+        mt = tela('solapa', '#22365f', esc=320, grano=.3)
         def solapa(P):
-            q = loc(P); d = np.maximum(np.abs(torso(P, .029)) - .006, 0) ; e_ = caps(q, (0, -.15, .48), (0, -.22, .09), .088, .006); return smax(smax(np.abs(torso(P, .026)) - .006, np.abs(e_ - .022) - .024 * paso(.05, .3, q[:, 2]) - .001, .004), np.where(q[:, 1] < .02, .08 - q[:, 2], 1.), .004)
+            q = loc(P); e_ = caps(q, (0, -.15, .48), (0, -.22, .11), .100, .010); return smax(smax(np.abs(torso(P, .030)) - .007, np.abs(e_ - .022) - .024 * paso(.05, .25, q[:, 2]) - .003, .004), np.where(q[:, 1] < .02, .08 - q[:, 2], 1.), .004)
         out.append(malla('solapa', solapa, tl, th, H * .7, mt, None, M))
     if ropa in ('uniforme', 'saco'):
-        out.append(malla('pantalon', lambda P: smax(smin(smin(elip(loc(P), (0, 0, -.02), (.165 * hom, .128 + .02 * pz, .13)), pierna(P, 1, .096, .070, .066), .05), pierna(P, -1, .096, .070, .066), .03), loc(P)[:, 2] + .06, .01), pl_, ph_, H, mpn, None, M))
+        out.append(malla('pantalon', lambda P: smin(smin(smax(elip(loc(P), (0, 0, -.02), (.165 * hom, .128 + .02 * pz, .13)), loc(P)[:, 2] + .06, .01), pierna(P, 1, .096, .070, .066), .05), pierna(P, -1, .096, .070, .066), .03), pl_, ph_, H, mpn, None, M))
         if ropa == 'uniforme':
             for s in (1, -1): out.append(malla('cinta', lambda P: np.maximum(pierna(P, s, .096, .070, .066) - .003, np.abs(caps(P, rod[s], tob[s], .07, .06, True)[1] - .52) * lp - .014), np.minimum(rod[s], tob[s]) - .12, np.maximum(rod[s], tob[s]) + .12, H * .75, mat('reflejo', hx('#e9e4d6'), .32), None, M))
     if ropa in ('pijama', 'vestido'):
-        c = p.get('color', CREMA if ropa == 'pijama' else NARANJA); mt = tela('ropa' + c, c, esc=150)
+        c = p.get('color', CREMA if ropa == 'pijama' else NARANJA); mt = tela('ropa' + c, c, esc=150); lunares(mt, ROJO, 15, .20) if ropa == 'pijama' else None
         if ropa == 'pijama':
             out.append(malla('pij', lambda P: smax(smin(torso(P, .016), np.minimum(brazo(P, 1, .072, .060, .055, .006), brazo(P, -1, .072, .060, .055, .006)), .04), -ab(P, -.17), .012) if False else smax(smin(smin(torso(P, .020), elip(loc(P), (0, 0, -.07), (.168, .142, .17)), .05), np.minimum(brazo(P, 1, .072, .060, .055, .006), brazo(P, -1, .072, .060, .055, .006)), .04), -ab(P, -.15), .010), ml - v(0, 0, .08), mh, H, mt, None, M))
             out.append(malla('pijp', lambda P: smin(smin(elip(loc(P), (0, 0, -.03), (.150, .125, .12)), pierna(P, 1, .092, .074, .072, .007), .05), pierna(P, -1, .092, .074, .072, .007), .03), pl_, ph_, H, mt, None, M)); cuello_camisa('cuelloc', tela('vivo', ROJO), .066)
             for k in range(3): z = .30 - .10 * k; q = v(0, -.4, z); P0 = pel + Rt @ q; dd = torso(P0[None], .016)[0]; c0 = pel + Rt @ (q + v(0, dd, 0)); out.append(malla('boton', lambda P: elip(P, c0, (.013, .008, .013), Rt), c0 - .03, c0 + .03, H * .5, mat('botonr', hx(ROJO), .4), None, M))
         else:
-            faldac = pel + v(0, 0, -.27); out.append(malla('vest', lambda P: smin(smin(torso(P, .012), np.minimum(brazo(P, 1, .078, .066, .05, .005), brazo(P, -1, .078, .066, .05, .005)), .04), smax(caps(P, pel + U * .12, faldac, .13, .27) + .010 * np.sin(np.arctan2(P[:, 0] - pel[0], P[:, 1] - pel[1]) * 13) * paso(pel[2] + .05, pel[2] - .25, P[:, 2]), faldac[2] - .02 - P[:, 2], .02), .05), np.minimum(ml, faldac - .33), np.maximum(mh, faldac + .33), H, mt, None, M)); cuello_camisa('cuelloc', tela('cuelloblanco', '#fbf3e2'), .070)
+            faldac = pel + v(0, 0, -.27); out.append(malla('vest', lambda P: smin(smin(torso(P, .012), np.minimum(brazo(P, 1, .078, .066, .05, .005), brazo(P, -1, .078, .066, .05, .005)), .04), smax((smin(caps(P, cad[1], mix(cad[1], rod[1], .85), .125, .115), caps(P, cad[-1], mix(cad[-1], rod[-1], .85), .125, .115), .05) if g('sentada') else caps(P, pel + U * .12, faldac, .13, .27)) + .010 * np.sin(np.arctan2(P[:, 0] - pel[0], P[:, 1] - pel[1]) * 13) * paso(pel[2] + .05, pel[2] - .25, P[:, 2]), faldac[2] - .02 - P[:, 2], .02), .05), np.minimum(ml, faldac - .33), np.maximum(mh, faldac + .33), H, mt, None, M)); cuello_camisa('cuelloc', tela('cuelloblanco', '#fbf3e2'), .070)
             out.append(malla('mono', lambda P: np.maximum(torso(P, .024), np.abs(ab(P, .10)) - .017), tl, th, H, tela('faja', ROJO), None, M))
             out.append(malla('mallas', lambda P: np.minimum(pierna(P, 1, .07, .055, .046, 0), pierna(P, -1, .07, .055, .046, 0)), pl_, ph_, H, tela('mallas', '#fbf0dc'), None, M))
     if ropa in ('sueter', 'rebozo'):
@@ -349,9 +361,9 @@ def persona(quien, pose, donde=(0, 0, 0), giro=0, res=1.0, **cambios):
             mr = tela('rebozo', '#b3131b', esc=90, grano=1.0)
             def rb(P):
                 q = loc(P); cu = smin(torso(P, .034), np.minimum(caps(P, hombro[1], mix(hombro[1], codo[1], .85), .092, .086), caps(P, hombro[-1], mix(hombro[-1], codo[-1], .85), .092, .086)), .05); d = np.abs(cu + .0055 * np.sin(q[:, 2] * 95 + q[:, 0] * 40 * np.sign(q[:, 0]))) - .0065
-                baja = np.where(q[:, 1] < 0, .30 - .75 * np.abs(q[:, 0]) + .10, .08); d = smax(d, baja - q[:, 2], .01); return resta(d, caps(q, (0, .02, .44), (0, -.25, .27), .082, .06), .01)
+                fl = .010 * np.abs(np.sin(q[:, 0] * 130)); baja = np.where(q[:, 1] < 0, .055 + .62 * np.abs(q[:, 0]), .04) + fl; d = smax(d, baja - q[:, 2], .006); return resta(d, caps(q, (0, .02, .44), (0, -.25, .33), .076, .03), .01)
             out.append(malla('rebozo', rb, ml, mh, H * .8, mr, None, M))
-            for s in (1, -1): out.append(malla('puntas', lambda P: caja(P, pel + Rt @ v(s * .055, -.185 - .035 * pz, .13), (.034, .008, .15), .006, Rt @ rot(0, -4, -s * 5)) + .003 * np.sin(loc(P)[:, 0] * 260), tl - .1, th, H * .8, mr, None, M))
+            c0 = pel + Rt @ v(0, -.40, .27); dd = torso((c0)[None], .045)[0]; c0 = c0 + Y * dd; out.append(malla('broche', lambda P: elip(P, c0, (.020, .010, .020), Rt), c0 - .04, c0 + .04, H * .5, mat('oro', hx(ORO), .25, metal=1), None, M))
     zap = {'uniforme': '#7a4a28', 'saco': '#4a2b1a', 'pijama': ROJO, 'vestido': '#a81720', 'sueter': '#7a3a24', 'rebozo': '#40302a'}[ropa]; mz = mat('zap' + zap, hx(zap), .55, grano=.3, esc=90, var=.12); bota = ropa == 'uniforme'
     for s, n in ((1, 'i'), (-1, 'd')):
         ry, rx = g('punta_' + n, (s * 8, 0)); Rf = rot(ry, rx); c = tob[s]; k = 1.0 if bota else .86

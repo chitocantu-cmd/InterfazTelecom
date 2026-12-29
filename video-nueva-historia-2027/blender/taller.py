@@ -42,10 +42,11 @@ def punto(o, fuerza, color='#ffc070', r=.06):
     l = bpy.data.lights.new('punto', 'POINT'); l.energy = fuerza; l.color = hx(color)[:3]; l.shadow_soft_size = r; b = bpy.data.objects.new('punto', l); bpy.context.scene.collection.objects.link(b); b.location = o; return b
 
 
-def cielo(paradas, fuerza=1.0):
+def cielo(paradas, fuerza=1.0, cam=1.0):
     """Gradiente vertical: [(elevación −1..1, '#hex')]. Ilumina y se ve de fondo."""
     w = bpy.data.worlds.new('cielo'); bpy.context.scene.world = w; w.use_nodes = True; N, L = w.node_tree.nodes, w.node_tree.links; bg = N['Background']; bg.inputs['Strength'].default_value = fuerza
     t = N.new('ShaderNodeTexCoord'); s = N.new('ShaderNodeSeparateXYZ'); m = N.new('ShaderNodeMapRange'); m.inputs['From Min'].default_value = -1; r = N.new('ShaderNodeValToRGB'); L.new(t.outputs['Generated'], s.inputs[0]); L.new(s.outputs['Z'], m.inputs['Value']); L.new(m.outputs['Result'], r.inputs['Fac']); L.new(r.outputs['Color'], bg.inputs['Color'])
+    lp = N.new('ShaderNodeLightPath'); mr = N.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = fuerza; mr.inputs['To Max'].default_value = fuerza * cam; L.new(lp.outputs['Is Camera Ray'], mr.inputs['Value']); L.new(mr.outputs['Result'], bg.inputs['Strength'])
     e = r.color_ramp.elements; ps = [((a + 1) / 2, hx(c)) for a, c in paradas]; e[0].position, e[0].color = ps[0]; e[1].position, e[1].color = ps[-1]
     for a, c in ps[1:-1]: x = e.new(a); x.color = c
     return w
