@@ -63,6 +63,14 @@ def azotea(res):
     cielo([(-1, '#a08a72'), (-.02, '#ffeccb'), (.12, '#d9e8ee'), (.40, '#8fbbe0'), (1, '#3f78bd')], .95); sol((.62, .75, -.62), 4.6, '#ffe3b4', 2); area((1.8, -3.8, 2.6), (0, 0, 1.4), 2.4, 130, '#fff0e0'); bruma('#dfe6e6', 24, 640, .50); camara((-.18, -4.15, 1.45), (-.05, .2, 1.80), 34, 5.6, (-.1, .1, 1.7)); return dict(exp=.0)
 
 
+def pantalla():
+    """Imagen de la pantalla: amanecer con el cerro."""
+    from PIL import Image, ImageDraw, ImageFilter
+    W, H = 960, 540; yy = np.linspace(0, 1, H)[:, None]; c0, c1, c2 = (np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) for c in ('#f7c873', '#f08a3c', '#c22b2b')); g = np.where(yy[..., None] < .55, c0 + (c1 - c0) * (yy[..., None] / .55), c1 + (c2 - c1) * ((yy[..., None] - .55) / .45)); im = Image.fromarray(np.repeat(g, W, 1).astype('uint8')); dr = ImageDraw.Draw(im); dr.ellipse((400, 130, 560, 290), fill='#fff0cf')
+    for k, (col, dy, am) in enumerate((('#d9573a', 0, 210), ('#9c2a30', 90, 150))): dr.polygon([(0, H)] + [(480 + x * 480, 470 + dy - am * y) for x, y in SILLA] + [(W, H)], fill=col)
+    os.makedirs(os.path.join(AQUI, '..', 'estilo', 'picado'), exist_ok=True); rt = os.path.join(AQUI, '..', 'estilo', 'picado', 'pantalla.png'); im.save(rt); return rt
+
+
 def escenario_(res):
     """Atardecer: el foro quedó listo. El cliente le da la mano a Karla; al fondo, el equipo termina de montar."""
     bloque((0, 4, -.1), (40, 40, .2), muro('#b98a62', esc=14), 0); my = 5.2
@@ -71,10 +79,7 @@ def escenario_(res):
     tr = liso('#d9d4c8', .35, metal=.5)
     for s in (-1, 1): torre((s * 2.9, my + .3, .9), (s * 2.9, my + .3, 4.25), .32, .026, tr); torre((s * 2.9, my + 3.0, .9), (s * 2.9, my + 3.0, 4.25), .32, .026, tr); torre((s * 2.9, my + .3, 4.25), (s * 2.9, my + 3.0, 4.25), .32, .026, tr)
     torre((-3.06, my + .3, 4.25), (3.06, my + .3, 4.25), .32, .026, tr); torre((-3.06, my + 3.0, 4.25), (3.06, my + 3.0, 4.25), .32, .026, tr)
-    from PIL import Image, ImageDraw, ImageFilter
-    W, H = 960, 540; yy = np.linspace(0, 1, H)[:, None]; c0, c1, c2 = (np.array([int(c[i:i + 2], 16) for i in (1, 3, 5)]) for c in ('#f7c873', '#f08a3c', '#c22b2b')); g = np.where(yy[..., None] < .55, c0 + (c1 - c0) * (yy[..., None] / .55), c1 + (c2 - c1) * ((yy[..., None] - .55) / .45)); im = Image.fromarray(np.repeat(g, W, 1).astype('uint8')); dr = ImageDraw.Draw(im); dr.ellipse((400, 130, 560, 290), fill='#fff0cf')
-    for k, (col, dy, am) in enumerate((('#d9573a', 0, 210), ('#9c2a30', 90, 150))): dr.polygon([(0, H)] + [(480 + x * 480, 470 + dy - am * y) for x, y in SILLA] + [(W, H)], fill=col)
-    os.makedirs(os.path.join(AQUI, '..', 'estilo', 'picado'), exist_ok=True); rt = os.path.join(AQUI, '..', 'estilo', 'picado', 'pantalla.png'); im.save(rt); sc = mat('pantalla', img=rt, rug=.6); nt = sc.node_tree; nt.links.new(next(x for x in nt.nodes if x.type == 'TEX_IMAGE').outputs['Color'], nt.nodes['Principled BSDF'].inputs['Emission Color']); nt.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1
+    rt = pantalla(); sc = mat('pantalla', img=rt, rug=.6); nt = sc.node_tree; nt.links.new(next(x for x in nt.nodes if x.type == 'TEX_IMAGE').outputs['Color'], nt.nodes['Principled BSDF'].inputs['Emission Color']); nt.nodes['Principled BSDF'].inputs['Emission Strength'].default_value = 1.1
     rejilla('pantalla', np.array([[[x, my + 2.6, z] for z in (1.35, 3.75)] for x in (-2.15, 2.15)], np.float32), np.array([[[0, 0], [0, 1]], [[1, 0], [1, 1]]]), sc); bloque((0, my + 2.68, 2.55), (4.5, .10, 2.6), liso('#2a2320', .5), .03)
     for s in (-1, 1):
         for k in range(5): bloque((s * 2.45, my + .15, 3.75 - .30 * k), (.52, .34, .27), liso('#2b2624', .6), .03, 0, rx=4 * k); bloque((s * 2.45, my - .035 + .008 * k, 3.75 - .30 * k), (.44, .02, .19), liso('#4a4340', .8, grano=.8, esc=400), .01, 0, rx=4 * k)
