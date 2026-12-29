@@ -22,6 +22,9 @@ PERS = {
 def L3(h): return np.array(hx(h)[:3], F)
 
 
+INCL = .15   # caída del párpado hacia fuera: mirada amable
+
+
 # ── cabeza (unidad: radio del cráneo ≈ 1; mira hacia −Y) ─────────────────────
 def cabeza(p, e, M, res=.03):
     """e: abre (0–1 párpado), mira (grados lateral, vertical), boca 'abierta'|'cerrada', risa 0–1, ceja (−1–1), ladeo de ceja."""
@@ -52,7 +55,7 @@ def cabeza(p, e, M, res=.03):
     xs = np.linspace(-1, 1, 11) * w; labio = lambda k, m: [v(x, cara_y(x, z) + m, z) for x in xs for z in [zc + .15 * risa * (x / w) ** 2 - k * hb * (1 - (x / w) ** 2)]]
     li, ls = labio(1.0 if abierta else .0, .02), labio(-.05, .02)
     NAR = v(0, cara_y(0, -.17) - .05, -.17)
-    parp = [(uni((s * -.10 * min(1, max(0, abre) * 1.6), math.sin(sup), math.cos(sup))), uni((0, math.sin(inf), -math.cos(inf)))) for s in (-1, 1)]
+    parp = [(uni((s * INCL * min(1, max(0, abre) * 1.6), math.sin(sup), math.cos(sup))), uni((0, math.sin(inf), -math.cos(inf)))) for s in (-1, 1)]
 
     def f(P):
         d = bruto(P)

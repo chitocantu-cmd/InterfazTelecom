@@ -135,6 +135,24 @@ def ligero(_v=set()):
         _v.add(m.name); luz = m.node_tree and any(x.type == 'BSDF_PRINCIPLED' and (x.inputs['Emission Strength'].is_linked or x.inputs['Emission Strength'].default_value > .5) for x in m.node_tree.nodes); m.cycles.emission_sampling = 'AUTO' if luz and tri.get(m.name, 0) < 3000 else 'NONE'
 
 
+def nitido(rt, pct, spp, hilos):
+    """Vuelve a rodar sólo el recuadro de cada logotipo de los chalecos con más muestras y lo integra al cuadro: así la marca se lee limpia aunque sea pequeña."""
+    import cv2; from bpy_extras.object_utils import world_to_camera_view as wcv
+    s = bpy.context.scene; W, H = int(s.render.resolution_x * pct / 100), int(s.render.resolution_y * pct / 100); cam = s.camera; im = None; bpy.context.view_layer.update(); luz = s.cycles.sample_clamp_indirect
+    for o in [o for o in bpy.data.objects if o.type == 'MESH' and not o.hide_render and any(m.material and m.material.name.startswith('logo') for m in o.material_slots)]:
+        V = np.empty(len(o.data.vertices) * 3, np.float32); o.data.vertices.foreach_get('co', V); V = V.reshape(-1, 3); P = np.array([wcv(s, cam, o.matrix_world @ Vector(v.tolist())) for v in V[::max(1, len(V) // 60)]])
+        if (P[:, 2] <= 0).any(): continue
+        x0, x1, y0, y1 = P[:, 0].min() * W, P[:, 0].max() * W, (1 - P[:, 1].max()) * H, (1 - P[:, 1].min()) * H
+        if x1 - x0 < 9 or x1 - x0 > 190: continue
+        m = 6 + .28 * (x1 - x0); x0, x1, y0, y1 = int(max(0, x0 - m)), int(min(W, x1 + m)), int(max(0, y0 - m)), int(min(H, y1 + m))
+        if x1 - x0 < 16 or y1 - y0 < 16: continue
+        r = s.render; r.use_border = r.use_crop_to_border = True; e = .25; r.border_min_x, r.border_max_x, r.border_min_y, r.border_max_y = (x0 + e) / W, (x1 + e) / W, (H - y1 + e) / H, (H - y0 + e) / H; s.cycles.samples = spp; r.filepath = rt + '.g.png'; bpy.ops.render.render(write_still=True); r.use_border = r.use_crop_to_border = False
+        g = cv2.imread(rt + '.g.png'); os.remove(rt + '.g.png'); im = cv2.imread(rt) if im is None else im
+        if g.shape[:2] != (y1 - y0, x1 - x0): print('recuadro', g.shape, (y1 - y0, x1 - x0)); continue
+        a = np.ones(g.shape[:2], np.float32); a[:2] = a[-2:] = 0; a[:, :2] = a[:, -2:] = 0; a = cv2.GaussianBlur(a, (0, 0), 1.6)[..., None]; im[y0:y1, x0:x1] = np.clip(im[y0:y1, x0:x1] * (1 - a) + g * a + .5, 0, 255).astype(np.uint8)
+    if im is not None: cv2.imwrite(rt, im)
+
+
 def main():
     a = sys.argv; n, dest = a[1], a[2]; pct = int(a[3]) if len(a) > 3 else 25; spp = int(a[4]) if len(a) > 4 else 4; fps = float(a[5]) if len(a) > 5 else 4; pa, to = map(int, (a[6] if len(a) > 6 else '0/1').split('/')); os.makedirs(dest, exist_ok=True)
     import tomas  # registra las demás
@@ -143,7 +161,7 @@ def main():
     for i in fs:
         rt = os.path.join(dest, f'{i:05d}.png')
         if os.path.exists(rt): continue
-        q = time.time(); kk = {**k, **(f(i / 60) or {})}; ligero(); qa = time.time() - q; render(rt + '.tmp.png', pct=pct, spp=spp, rebotes=4, hilos=max(1, 4 // to), **kk); os.replace(rt + '.tmp.png', rt); print(f'{i:05d} pose {qa:.2f} total {time.time() - q:.1f}', flush=True)
+        q = time.time(); kk = {**k, **(f(i / 60) or {})}; ligero(); qa = time.time() - q; render(rt + '.tmp.png', pct=pct, spp=spp, rebotes=4, hilos=max(1, 4 // to), **kk); nitido(rt + '.tmp.png', pct, 28, 1) if pct > 40 else None; os.replace(rt + '.tmp.png', rt); print(f'{i:05d} pose {qa:.2f} total {time.time() - q:.1f}', flush=True)
 
 
 if __name__ == '__main__':
