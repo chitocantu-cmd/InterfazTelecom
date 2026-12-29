@@ -4,7 +4,7 @@
 Archivo final: `Interfaz-Una-Nueva-Historia-2027.mp4`. Proyecto aparte: no reutiliza nada de `video-feliz-2027`.
 
 ## El hilo: una estrella de papel
-Al amanecer, la hija del técnico le guarda en la bolsa de la camisa una estrella roja de papel hecha por ella.
+Al amanecer, la hija del técnico le guarda en la bolsa del chaleco una estrella roja de papel hecha por ella.
 La estrella lo acompaña en cada trabajo y regresa a casa con él. En la terraza la cuelgan juntos; la cámara sube
 desde la estrella hasta el primer amanecer de 2027. Empieza y termina con un amanecer.
 
