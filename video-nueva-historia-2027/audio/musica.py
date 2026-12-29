@@ -70,9 +70,9 @@ for b, n, d, f in [(16, 'E3', 1.5, .34), (17.5, 'G3', .5, .32), (18, 'A3', 1.0, 
 
 # ── arpa y campanitas: ventanas que se encienden, estrella, logotipo ─────────
 X = Bus()
-for k, (t, n) in enumerate([(13.95, 'D5'), (14.05, 'F#5'), (14.16, 'A5'), (14.24, 'E5'), (14.35, 'B5'), (14.46, 'D6'), (14.60, 'F#6'), (14.78, 'A6')]): X.add(t, HP.note(m(n), 1.2, .34, rel=.8), .9, -.5 + .14 * k); X.add(t + .01, GL.note(m(n), 1.0, .16, rel=.8), .55, .5 - .14 * k)
+for k, (t, n) in enumerate([(13.60, 'D5'), (13.71, 'F#5'), (13.83, 'A5'), (13.94, 'E5'), (14.06, 'B5'), (14.19, 'D6'), (14.34, 'F#6'), (14.54, 'A6')]): X.add(t, HP.note(m(n), 1.2, .34, rel=.8), .9, -.5 + .14 * k); X.add(t + .01, GL.note(m(n), 1.0, .16, rel=.8), .55, .5 - .14 * k)
 for k, n in enumerate('A3 D4 F#4 A4 D5 F#5 A5 D6'.split()): X.add(T(32) - .42 + .055 * k, HP.note(m(n), 2.2, .30 + .03 * k, rel=1.2), .8, -.4 + .1 * k)
-for b, n, f in ((3.5, 'F#6', .13), (32.02, 'D6', .22), (32.5, 'A6', .14), (35, 'F#6', .12), (39, 'D7', .13)): X.add(T(b), GL.note(m(n), 2.0, f, rel=1.4), .8, .25)
+for b, n, f in ((3.45 / .75, 'F#6', .13), (32.02, 'D6', .22), (32.5, 'A6', .14), (35, 'F#6', .12), (39, 'D7', .13)): X.add(T(b), GL.note(m(n), 2.0, f, rel=1.4), .8, .25)
 
 L = N + 4 * SR; sala, plato = ir(2.7, .020, 6200, 11), ir(1.6, .010, 5200, 12)
 mez = (G.x * 1.25 + rev(G.x, plato) * .16) * 1.0 + (P.x * .95 + rev(P.x, sala) * .20) * 1.05 + (filt(C.x, 'high', 60) * .62 + rev(C.x, sala) * .34) * .60 + X.x * .55 + rev(X.x, sala) * .30

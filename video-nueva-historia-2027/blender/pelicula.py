@@ -122,15 +122,28 @@ def toma1(res):
 TOMAS = {1: toma1}
 
 
+def ligero(_v=set()):
+    """La bruma de `aire` es emisión mezclada en cada material: sin esto Cycles muestrea personajes y paredes como si fueran lámparas. Sólo quedan como fuentes las luces pequeñas de verdad."""
+    w = bpy.context.scene.world; w.cycles.sampling_method = 'MANUAL'; w.cycles.sample_map_resolution = 256
+    if len(bpy.data.materials) == len(_v): return
+    tri = {}
+    for o in bpy.data.objects:
+        if o.type == 'MESH':
+            for r in o.material_slots:
+                if r.material: tri[r.material.name] = tri.get(r.material.name, 0) + len(o.data.polygons) * 2
+    for m in bpy.data.materials:
+        _v.add(m.name); luz = m.node_tree and any(x.type == 'BSDF_PRINCIPLED' and (x.inputs['Emission Strength'].is_linked or x.inputs['Emission Strength'].default_value > .5) for x in m.node_tree.nodes); m.cycles.emission_sampling = 'AUTO' if luz and tri.get(m.name, 0) < 3000 else 'NONE'
+
+
 def main():
     a = sys.argv; n, dest = a[1], a[2]; pct = int(a[3]) if len(a) > 3 else 25; spp = int(a[4]) if len(a) > 4 else 4; fps = float(a[5]) if len(a) > 5 else 4; pa, to = map(int, (a[6] if len(a) > 6 else '0/1').split('/')); os.makedirs(dest, exist_ok=True)
     import tomas  # registra las demás
     t = time.time(); limpia(); f, k, dur = TOMAS[n if n in TOMAS else int(n)](float(a[9]) if len(a) > 9 else 1.6); print('escena', round(time.time() - t, 1), 's', flush=True)
-    t0 = float(a[7]) if len(a) > 7 else 0.; t1 = float(a[8]) if len(a) > 8 else dur; bpy.context.scene.render.use_persistent_data = True; bpy.context.scene.cycles.seed = 7; N = int(round(dur * 60)); paso_ = int(round(60 / fps)); fs = [i for i in range(0, N, paso_) if t0 - 1e-6 <= i / 60 < t1 - 1e-6][pa::to]
+    t0 = float(a[7]) if len(a) > 7 else 0.; t1 = float(a[8]) if len(a) > 8 else dur; bpy.context.scene.render.use_persistent_data = True; bpy.context.scene.cycles.seed = 7; bpy.context.scene.cycles.denoising_prefilter = 'FAST'; N = int(round(dur * 60)); paso_ = int(round(60 / fps)); fs = [i for i in range(0, N, paso_) if t0 - 1e-6 <= i / 60 < t1 - 1e-6][pa::to]
     for i in fs:
         rt = os.path.join(dest, f'{i:05d}.png')
         if os.path.exists(rt): continue
-        q = time.time(); kk = {**k, **(f(i / 60) or {})}; qa = time.time() - q; render(rt + '.tmp.png', pct=pct, spp=spp, rebotes=4, hilos=max(1, 4 // to), **kk); os.replace(rt + '.tmp.png', rt); print(f'{i:05d} pose {qa:.2f} total {time.time() - q:.1f}', flush=True)
+        q = time.time(); kk = {**k, **(f(i / 60) or {})}; ligero(); qa = time.time() - q; render(rt + '.tmp.png', pct=pct, spp=spp, rebotes=4, hilos=max(1, 4 // to), **kk); os.replace(rt + '.tmp.png', rt); print(f'{i:05d} pose {qa:.2f} total {time.time() - q:.1f}', flush=True)
 
 
 if __name__ == '__main__':

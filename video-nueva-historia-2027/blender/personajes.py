@@ -27,7 +27,7 @@ def cabeza(p, e, M, res=.03):
     """e: abre (0–1 párpado), mira (grados lateral, vertical), boca 'abierta'|'cerrada', risa 0–1, ceja (−1–1), ladeo de ceja."""
     out = []; hs = p['hs']; S = M @ Matrix.Scale(hs, 4); piel = L3(p['piel']); mj = p.get('mandibula', 1); eo = .262 * p.get('ojos', 1); risa = e.get('risa', .6); nz = p.get('nariz', 1)
     ojo = [v(s * .37, -.70, .10) for s in (-1, 1)]; abre = e.get('abre', .92); lat, ver = e.get('mira', (0, 0)); sup = math.radians(-22 + 66 * abre + ver * .55); inf = math.radians(34 - 12 * risa + min(ver, 0) * .3)
-    chico = p['esc'] < .8
+    chico = p['esc'] < .8; cerrado = abre < .3; feliz = cerrado and risa > .7   # cerrado de gusto: pestañas en arco (∩); parpadeo: arco suave (∪)
 
     def bruto(P):
         d = elip(P, (0, .06, .16), (.93, 1.0, .98))
@@ -52,7 +52,7 @@ def cabeza(p, e, M, res=.03):
     xs = np.linspace(-1, 1, 11) * w; labio = lambda k, m: [v(x, cara_y(x, z) + m, z) for x in xs for z in [zc + .15 * risa * (x / w) ** 2 - k * hb * (1 - (x / w) ** 2)]]
     li, ls = labio(1.0 if abierta else .0, .02), labio(-.05, .02)
     NAR = v(0, cara_y(0, -.17) - .05, -.17)
-    parp = [(uni((s * -.10, math.sin(sup), math.cos(sup))), uni((0, math.sin(inf), -math.cos(inf)))) for s in (-1, 1)]
+    parp = [(uni((s * -.10 * min(1, max(0, abre) * 1.6), math.sin(sup), math.cos(sup))), uni((0, math.sin(inf), -math.cos(inf)))) for s in (-1, 1)]
 
     def f(P):
         d = bruto(P)
@@ -63,7 +63,7 @@ def cabeza(p, e, M, res=.03):
             o = elip(P, (s * .97, .10, -.06), np.array([.11, .22, .29]) * p.get('oreja', 1), rot(-s * 28, 0, s * 8)); o = resta(o, elip(P, (s * 1.05, .02, -.04), np.array([.09, .13, .18]) * p.get('oreja', 1), rot(-s * 28)), .05); d = smin(d, o, .06)
         for c, (nu, nd) in zip(ojo, parp):
             q = P - c; r = np.sqrt((q * q).sum(1)); d = resta(d, r - eo * 1.03, .05)
-            cas = np.maximum(r - eo * 1.15, eo * .99 - r); lid = np.minimum(smax(cas, -(q @ nu), .02), smax(cas, -(q @ nd), .02)); d = smin(d, lid, .05)
+            cas = np.maximum(r - eo * 1.15, eo * .99 - r); lid = cas if cerrado else np.minimum(smax(cas, -(q @ nu), .02), smax(cas, -(q @ nd), .02)); d = smin(d, lid, .05)
         if abierta:
             d = smin(d, tubo(P, li, [.02] + [.05] * 9 + [.02]), .07); d = smin(d, tubo(P, ls, [.015] + [.035] * 9 + [.015]), .06)
             d = resta(d, np.maximum(reg(P), P[:, 1] + .30), .03)
@@ -104,6 +104,8 @@ def cabeza(p, e, M, res=.03):
         # pestañas: línea oscura sobre el filo del párpado
         fr = uni(np.cross(v(1, 0, 0), nu)); fr = fr if fr[1] < 0 else -fr; la = uni(np.cross(nu, fr)); pe = p.get('pest', 0); T = np.linspace(-1.12, 1.12, 13); R = eo * 1.15
         pts = [c + (la * math.sin(t) + fr * math.cos(t)) * R + nu * .004 for t in T]; rr = [.009 + (.012 + .010 * pe) * math.cos(t * 1.25) ** 1 for t in T]
+        if cerrado:
+            T = np.linspace(-.98, .98, 13); el = [(.16 - .50 * (t / .98) ** 2) if feliz else (-.36 + .24 * (t / .98) ** 2) for t in T]; pts = [c + v(math.sin(t) * math.cos(h), -math.cos(t) * math.cos(h), math.sin(h)) * R for t, h in zip(T, el)]; rr = [.010 + .019 * math.cos(t * 1.35) for t in T]
         if pe:
             for ext in ((0, 1) if pts[0][0] * c[0] > 0 and abs(pts[0][0]) > abs(pts[-1][0]) else (1, 0),):
                 k = 0 if ext[0] == 0 else -1; q = pts[k] + v(np.sign(c[0]) * .10 * pe, .02, .05 * pe); pts, rr = ([q] + pts, [.006] + rr) if k == 0 else (pts + [q], rr + [.006])

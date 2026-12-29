@@ -186,7 +186,7 @@ def toma6(res):
         w = np.clip((t - ti) / .05, 0, 1)[:, None]; c = c0.copy(); c[:, :3] *= .02 + .98 * w; at.data.foreach_set('color', c.ravel()); vo.data.update()
         u = suave(tramo(t, 0, 1.6)); ci.pon(0, 1, u, .85 - .28 * u); s_.data.energy = 1.6 * (1 - u); fr.data.energy = .35 + .3 * u; aire(('#8a5c86', '#7d5684', '#6c5082', '#5a4a80')[min(3, int(u * 4))], .62 - .22 * u); bl.inputs['Emission Strength'].default_value = 12 * suave(tramo(t, .5, 1.0)); viento(t, .8)
         q = sale(t / 1.8); mueve_cam(cam, lerp((-.30, -4.9, 3.6), (0, -4.3, 4.6), q), lerp((-.3, 60, 7.0), (0, 60, 7.2), q), 34, (0, 30, 0)); return dict(exp=.12)
-    return f, dict(exp=.12), 1.6
+    return f, dict(exp=.12), 1.9
 
 
 def _verts_y(o): a = np.empty(len(o.data.vertices) * 3, F); o.data.vertices.foreach_get('co', a); return a.reshape(-1, 3)[:, 1]
