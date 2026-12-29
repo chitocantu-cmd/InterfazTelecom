@@ -5,8 +5,10 @@ from mathutils import Matrix, Vector
 import personajes as pj
 from personajes import PERS, persona, cabeza, mano, L3
 from figura import *
+from escenario import liso
 
 TW, HD, UL, FL, UR, FR, TL, SL, PL, TR, SR, PR = range(12)
+ESTR = (-.004, -.012, .088)  # la estrella de papel, bajo el gafete, con ribete crema para que se lea sobre el rojo
 SOLO_TORSO = ('chaleco', 'franja', 'parche', 'cinturon', 'bolsa', 'mango', 'broche', 'boton', 'corbata', 'solapa', 'mono', 'cuellos', 'cuelloc', 'estrella')
 
 
@@ -146,7 +148,9 @@ class Actor:
         for o in obs:
             nm = o.name.split('.')[0]; k = cuenta.get(nm, 0); cuenta[nm] = k + 1
             if nm == 'mano': bpy.data.objects.remove(o); continue
-            if nm == 'estrella': s.estr = (o, Matrix.Scale(1 / s.esc, 4) @ o.matrix_world.copy()); _ref(o); [_tela_fija(m) for m in o.data.materials]; continue
+            if nm == 'estrella':
+                Q3 = Matrix.Scale(1 / s.esc, 4) @ o.matrix_world.copy(); Q3 = Matrix.Translation(ESTR) @ Q3; s.estr = (o, Q3); _ref(o); [_tela_fija(m) for m in o.data.materials]
+                b_ = o.copy(); b_.data = o.data.copy(); bpy.context.scene.collection.objects.link(b_); b_.name = 'ribete'; b_.data.materials.clear(); b_.data.materials.append(liso('#fff3dc', .7)); s.ribete = (b_, Q3 @ Matrix.Translation((0, .008, 0)) @ Matrix.Diagonal((1.42, .45, 1.42, 1))); continue
             V = _ref(o); [_tela_fija(m) for m in o.data.materials]; W = pesos(nm, V, s.e0, s.p, k); W = {b: w for b, w in W.items() if w.max() > 1e-3}; s.seg.append((o, V, [(b, w[:, None], None if len(W) > 1 else 1) for b, w in W.items()]))
         # pelo, gorra, lentes: una sola vez
         s.pelo = s._cabeza(s.base.get('cara', {}), True); s.ojos = []
@@ -188,7 +192,7 @@ class Actor:
             for b, w, uno in W: Rb, o0, o1 = B[b]; q = (V - o0) @ Rb.T + o1; R = q if uno else (q * w if R is None else R + q * w)
             o.data.vertices.foreach_set('co', R.astype(F).ravel()); o.data.update(); o.matrix_world = M
         if s.estr:
-            o, L = s.estr; Rb, o0, o1 = B[TW]; o.matrix_world = M @ base(o1 - Rb @ o0, Rb[:, 0], Rb[:, 1], Rb[:, 2]) @ L; o.hide_render = estrella is False
+            o, L = s.estr; Rb, o0, o1 = B[TW]; o.matrix_world = M @ base(o1 - Rb @ o0, Rb[:, 0], Rb[:, 1], Rb[:, 2]) @ L; o.hide_render = estrella is False; b_, Lb = s.ribete; b_.matrix_world = M @ base(o1 - Rb @ o0, Rb[:, 0], Rb[:, 1], Rb[:, 2]) @ Lb; b_.hide_render = o.hide_render
         Mh = s.Mh = M @ base(e['cz'], e['Rh'][:, 0], e['Rh'][:, 1], e['Rh'][:, 2]); c = pose.get('cara', {}); ca = s._cara(c)
         for k, x in s.caras.items():
             for o, _ in x: o.hide_render = x is not ca

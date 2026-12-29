@@ -31,12 +31,12 @@ def clave(t, *ks):
 
 
 PIERNAS = ('pelvis', 'pie_i', 'pie_d', 'rodilla_i', 'rodilla_d', 'punta_i', 'punta_d', 'sentada', 'giro_cadera')
-def monta(n, res, quita=(), fuera=()):
+def monta(n, res, fuera=(), tope=9):
     """Arma el cuadro n con actores animables en lugar de figuras fijas."""
     R.clear(); R.update(act={}, estrella=[], perro=None, caja=[], cam=None)
     def per(q, pose, donde=(0, 0, 0), giro=0, r=1, **c):
         if q in fuera: return []
-        b = {k: x for k, x in pose.items() if k in PIERNAS}; dz = b.get('pelvis', (0, 0, .8))[2] - .8; b['mano_i'], b['mano_d'] = (.47, -.10, .84 + dz), (-.47, -.10, .84 + dz); R['act'][q] = (Actor(q, b, r * 1.0, estrella=bool(pose.get('estrella')) or q == 'beto', **c), pose, donde, giro); return []
+        b = {k: x for k, x in pose.items() if k in PIERNAS}; dz = b.get('pelvis', (0, 0, .8))[2] - .8; b['mano_i'], b['mano_d'] = (.47, -.10, .84 + dz), (-.47, -.10, .84 + dz); R['act'][q] = (Actor(q, b, min(r, tope), estrella=bool(pose.get('estrella')) or q == 'beto', **c), pose, donde, giro); return []
     def pe(donde, giro=0, k=1., mira=(0, -14, 0), res=1): R['perro'] = (Perro(res, mira), donde, giro, k, mira); return []
     def es(c, r, Q=None): o = _est((0, 0, 0), r); R['estrella'].append((o, c, np.eye(3) if Q is None else Q)); return o
     def ca(c, rz=0, k=1.): ob, _ = nuevos(lambda: _caja((0, 0, 0), 0, 1)); g = Grupo(ob); g.pon(MT(c, rz, k)); R['caja'].append((g, c, rz, k))
@@ -88,7 +88,7 @@ def toma1(res):
         (2.60, {'mano_i': pb['mano_i'], 'cara': pb['cara']}),
         (3.05, {'cab': (-2, 6, 6)}),
         (3.75, {'mano_i': (.115, -.33, .62), 'codo_i': (1, .5, -.4), 'dedos_i': dict(d=(-.75, .1, .5), n=(-.1, 1, .1), curl=.35, pulgar=.6, abre=.1), 'cab': (4, 20, 2), 'inclina': 3, 'cara': dict(risa=.6, mira=(4, -12), abre=.78, pena=.9)}),
-        (4.10, {'mano_i': (.115, -.285, .60)}), (4.28, {'mano_i': (.115, -.32, .61)}), (4.46, {'mano_i': (.115, -.285, .60), 'cab': (-4, 2, 7), 'cara': dict(risa=.9, mira=(4, -2), abre=.84, pena=1.0, ceja=.6)}))
+        (3.93, {'mano_i': (.115, -.285, .60)}), (4.06, {'mano_i': (.115, -.31, .61)}), (4.42, {'mano_i': (.24, -.40, .56), 'codo_i': (1, .5, -.2), 'dedos_i': dict(d=(-.35, -1, -.2), n=(-.2, .1, -1), curl=.30, pulgar=.3, abre=.15), 'inclina': 1, 'cab': (-4, 2, 7), 'cara': dict(risa=.9, mira=(4, -2), abre=.84, pena=1.0, ceja=.6)}))
     fin = {**pl}; col = lambda p: loc('lucia', dl, gl, p); pecho = dict(mano_i=(.10, -.27, 1.12), mano_d=(-.10, -.27, 1.10), codo_i=(1, .4, -.6), codo_d=(-1, .4, -.6), dedos_i=dict(d=(-.5, -.6, .6), n=(-.6, .3, -.3), curl=.35, abre=.1), dedos_d=dict(d=(.5, -.6, .6), n=(.6, .3, -.3), curl=.35, abre=.1))
     LP = Pista((0, {**fin, **pecho, 'cab': (0, -4, 0), 'cara': dict(risa=.8, mira=(0, -4), abre=1.0, ceja=.7, pena=.4)}), (1.95, {}), (2.55, {**{q: pl[q] for q in ('mano_i', 'mano_d', 'codo_i', 'codo_d', 'dedos_i', 'dedos_d', 'cab')}, 'inclina': 9, 'cara': pl['cara']}), (3.05, {}), (3.55, {'mano_i': (.06, -.24, 1.06), 'mano_d': (-.06, -.24, 1.05), 'dedos_i': dict(d=(-.2, -.5, .9), n=(-1, 0, 0), curl=.15), 'dedos_d': dict(d=(.2, -.5, .9), n=(1, 0, 0), curl=.15), 'inclina': 2, 'cab': (-2, -2, 8), 'cara': dict(risa=1.0, abre=.9, pena=.8)}))
     d00 = (1.02, 1.35, .14)
@@ -111,7 +111,7 @@ def toma1(res):
         ml, mr = L.en_mano(1, .06, 0, .02).translation, L.en_mano(-1, .06, 0, .02).translation; me = (ml + mr) / 2 + Vector((-.03, -.045, .045)); Ev = Vector([float(x) for x in E]); mano_ = B.en_mano(1, .075, 0, .06).translation
         if t < 2.55: pos = me.lerp(Ev, suave(tramo(t, 1.95, 2.55)))
         elif t < 3.05: pos = Ev
-        else: pos = Ev.lerp(mano_, suave(tramo(t, 3.05, 3.35)))
+        else: pos = Ev.lerp(mano_ + Vector((-.03, -.06, .055)) * (1 - .6 * suave(tramo(t, 3.55, 3.78))), suave(tramo(t, 3.05, 3.35)))
         gi = clave(t, (3.05, 0), (3.8, 50)); st.matrix_world = Matrix.Translation(pos) @ Matrix.Rotation(math.radians(gi), 4, 'Z') @ R4(QE) @ Matrix.Scale(clave(t, (3.2, 1), (3.8, .62)), 4); st.hide_render = t >= 3.80
         so.location = s0 + Vector((0, 0, clave(T, (0, -20), (5.2, 5), ('recta'))))
         g_ = suave(T / 1.75) if T < 1.75 else 1; fin_ = tramo(T, 1.2, 5.2); O = lerp((-.55, -6.2, 5.1), lerp((-.15, -3.02, .80), (-.13, -2.78, .80), fin_), g_); A_ = lerp((-.65, 6.0, 5.75), lerp((-.10, .2, 1.20), (-.08, .2, 1.235), fin_), g_)

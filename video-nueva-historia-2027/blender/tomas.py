@@ -45,8 +45,8 @@ def toma2(res):
         g = 15 * math.sin(6.283 * 1.9 * t) * (1 - suave(tramo(t, .55, .85))); q = vida(BP(t), t, 1, (.30, 1.72)); h = Vector(l((.20, .05, 2.37))); q['mano_d'] = tuple(h + Vector((0, 0, .018 * g / 15))); B.pon(q, db, gb)
         lla.pon(Matrix.Translation(pv) @ Matrix.Rotation(math.radians(g), 4, eje)); a = clave(t, (.55, 1.), (1.18, 0., 'resorte')); an = Matrix.Translation(D) @ Matrix.Rotation(math.radians(-16 * a), 4, 'Z') @ Matrix.Rotation(math.radians(26 * a + 1.0 * g / 15 * (t < .8)), 4, 'X'); ant.pon(an)
         M.pon(vida(MP(t), t, 3, (.62, 1.95)), dm, gm); W.pon(dw, gw, kw, (-20 + 8 * onda(t, 1), -30 + 5 * onda(t, 3), 6 + clave(t, (.8, 0), (1.1, 12), (1.6, 4))), 32 * math.sin(6.283 * 3.1 * t))
-        u = sale(t / 2.2); mueve_cam(cam, lerp((-.42, -4.35, 1.15), (.00, -3.85, 1.70), u), lerp((-.18, .2, 1.62), (.02, .2, 1.98), u), 34, (-.1, .1, 1.7))
-    return f, k, 2.1
+        u = sale(t / 2.4); mueve_cam(cam, lerp((-.42, -4.35, 1.15), (.00, -3.85, 1.70), u), lerp((-.18, .2, 1.62), (.02, .2, 1.98), u), 34, (-.1, .1, 1.7))
+    return f, k, 2.3
 
 
 # ── 3 · Sala de juntas (2.1 s) ───────────────────────────────────────────────
@@ -124,12 +124,12 @@ def toma4(res):
         u = tramo(t, 0, 1.45); a = 1 - (1 - u) ** 2.6 if u < 1 else 1; a = suave(u) * .35 + a * .65; y = 5.36 + (-3.52 - 5.36) * a; zc = clave(a, (0, 2.55), (.55, 2.62), (1.0, 1.28)); xc = .62 * math.sin(math.pi * min(1, a * 1.0)) * (1 - a) * 1.6; za = clave(a, (0, 2.55), (.35, 2.5), (1, 1.42)); ya = 7.8 + (.4 - 7.8) * suave(a)
         f2 = tramo(t, 1.45, 2.7); mueve_cam(cam, (xc, y + .16 * f2, zc), (0, max(ya, y + 1.5), za), 38, (0, max(y + 2.3, 0), 1.3) if a < .8 else lerp((0, 1.2, 1.3), (0, 0, 1.3), tramo(a, .8, 1)))
         return dict(exp=.0)
-    return f, k, 2.7
+    return f, k, 2.75
 
 
 # ── 5 · Guarda, apaga y sale (2.2 s) ─────────────────────────────────────────
 def toma5(res):
-    k = monta(3, res, fuera=('karla', 'cliente', 'memo')); B, pb, db, gb = act('beto'); cam = R['cam'][0]; fo = focos(); my = 5.2; [setattr(o, 'hide_render', True) for o in malla_de('liso#2a2f38') if max(o.dimensions) < .5]
+    k = monta(3, res, fuera=('karla', 'cliente', 'memo'), tope=res); B, pb, db, gb = act('beto'); cam = R['cam'][0]; fo = focos(); my = 5.2; [setattr(o, 'hide_render', True) for o in malla_de('liso#2a2f38') if max(o.dimensions) < .5]
     for o in luces('sol'): o.data.energy = 1.1; o.data.color = hx('#ff8f6a')[:3]
     est = next(l for l in luces('area') if abs(l.location.y - (my - 2.4)) < .01); rel = next(l for l in luces('area') if l is not est); rel.data.energy = 34; rel.data.color = hx('#ffd0a4')[:3]; frio = area((-2.2, -1.6, 3.0), (0, .8, 1.1), 2.4, 42, '#8fa8ff'); contra = area((1.6, 3.6, 2.6), (0, .8, 1.3), 1.2, 70, '#ffb46e')
     ci = Cielo([(-1, '#4a3440'), (-.02, '#ff9a5a'), (.12, '#e07a72'), (.32, '#8a5f9a'), (.60, '#41458c'), (1, '#1c2658')], [(-1, '#2a2338'), (-.02, '#d9705e'), (.12, '#a05a7e'), (.32, '#4f4688'), (.60, '#283070'), (1, '#121a44')]); aire('#a86a82', .7); pn = [o for o in bpy.data.objects if o.name.startswith('pantalla')]; ps = [propio(o) for o in pn]; neg = pn[0].copy(); neg.data = pn[0].data.copy(); bpy.context.scene.collection.objects.link(neg); neg.location = Vector(neg.location) + Vector((0, -.012, 0)); neg.data.materials.clear(); neg.data.materials.append(mat('negra', hx('#161a28'), .22, coat=.6))
@@ -175,8 +175,8 @@ def toma6(res):
     for i, (x, y, w, d, h) in enumerate([(-5.2, 13, 4.4, 4, 5.6), (-.6, 15.5, 4.2, 4, 3.6), (4.6, 13.6, 4.6, 4, 5.0), (-9, 21, 5, 5, 6), (-3.4, 23, 5, 5, 5.6), (2.6, 24, 5, 5, 6.4), (8.4, 22, 5, 5, 5.2), (-6.4, 32, 6, 5, 6), (.4, 34, 6, 5, 5), (6.8, 33, 6, 5, 7)]): casita(x, y, w, d, h, cs[i % 8], 0, True, 60 + i, -5.2 - .16 * (y - 13))
     ciudad(-130, 130, 44, 300, 3400, 20, z=-17, noche=True, base=1.9, semilla=8, prende=.42); bloque((0, 300, -18.5), (1400, 620, 3), liso('#2a2f4a', .95), 0); cerro(6, 470, 430, 150, -18, col=('#1c2452', '#3c4176', '#8a5f82'))
     lu = []
-    for o in malla_de('luz#ff'): b = propio(o); lu.append((b, float(.05 + .80 * g.random())))
-    vo = next(o for o in bpy.data.objects if o.name.startswith('ventanas')); n = len(vo.data.vertices); c0 = np.empty(n * 4, F); at = vo.data.color_attributes['col']; at.data.foreach_get('color', c0); c0 = c0.reshape(-1, 4); y = _verts_y(vo)[::4]; ti = np.repeat((.08 + .62 * (y - 44) / 256 + .28 * g.random(n // 4)).astype(F), 4)
+    for o in malla_de('luz#ff'): b = propio(o); lu.append((b, float(.08 + 1.0 * g.random())))
+    vo = next(o for o in bpy.data.objects if o.name.startswith('ventanas')); n = len(vo.data.vertices); c0 = np.empty(n * 4, F); at = vo.data.color_attributes['col']; at.data.foreach_get('color', c0); c0 = c0.reshape(-1, 4); y = _verts_y(vo)[::4]; ti = np.repeat((.10 + .80 * (y - 44) / 256 + .32 * g.random(n // 4)).astype(F), 4)
     papel_picado((-1.9, 1.2, 7.06), (1.9, 1.2, 6.84), 7, cae=.14, semilla=3); R['viento'] = [(o, P._verts(o), P._uvz(o), i) for i, o in enumerate(x for x in bpy.data.objects if x.name.startswith('picado'))]
     ci = Cielo([(-1, '#3a2a48'), (-.02, '#ff9c62'), (.10, '#e8807a'), (.28, '#8f66a4'), (.55, '#454c98'), (1, '#1f2b66')], [(-1, '#0a1026'), (-.02, '#a0607e'), (.10, '#6a4f8c'), (.28, '#313a80'), (.55, '#18245a'), (1, '#0b1436')]); s_ = sol((.7, .5, -.35), 1.6, '#ff9a70', 3); fr = sol((-.3, .6, -.8), .5, '#8fa6ff', 4); bruma('#8a5c86', 24, 640, .52, ('ventc1',), .62)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=5.0, location=(54, 520, 166)); lv = bpy.context.object; lv.data.materials.append(luzm('#fff6de', 9)); bl = propio(lv); cam = camara((0, -4.5, 4.4), (0, 60, 6.5), 34, 8, (0, 24, 0))
@@ -184,9 +184,9 @@ def toma6(res):
     def f(t):
         for b, q in lu: b.inputs['Emission Strength'].default_value = .02 + 4.6 * tramo(t, q, q + .05)
         w = np.clip((t - ti) / .05, 0, 1)[:, None]; c = c0.copy(); c[:, :3] *= .02 + .98 * w; at.data.foreach_set('color', c.ravel()); vo.data.update()
-        u = suave(tramo(t, 0, 1.4)); ci.pon(0, 1, u, .85 - .28 * u); s_.data.energy = 1.6 * (1 - u); fr.data.energy = .35 + .3 * u; aire(('#8a5c86', '#7d5684', '#6c5082', '#5a4a80')[min(3, int(u * 4))], .62 - .22 * u); bl.inputs['Emission Strength'].default_value = 12 * suave(tramo(t, .5, 1.0)); viento(t, .8)
-        q = sale(t / 1.5); mueve_cam(cam, lerp((-.30, -4.9, 3.6), (0, -4.3, 4.6), q), lerp((-.3, 60, 7.0), (0, 60, 7.2), q), 34, (0, 30, 0)); return dict(exp=.12)
-    return f, dict(exp=.12), 1.35
+        u = suave(tramo(t, 0, 1.6)); ci.pon(0, 1, u, .85 - .28 * u); s_.data.energy = 1.6 * (1 - u); fr.data.energy = .35 + .3 * u; aire(('#8a5c86', '#7d5684', '#6c5082', '#5a4a80')[min(3, int(u * 4))], .62 - .22 * u); bl.inputs['Emission Strength'].default_value = 12 * suave(tramo(t, .5, 1.0)); viento(t, .8)
+        q = sale(t / 1.8); mueve_cam(cam, lerp((-.30, -4.9, 3.6), (0, -4.3, 4.6), q), lerp((-.3, 60, 7.0), (0, 60, 7.2), q), 34, (0, 30, 0)); return dict(exp=.12)
+    return f, dict(exp=.12), 1.6
 
 
 def _verts_y(o): a = np.empty(len(o.data.vertices) * 3, F); o.data.vertices.foreach_get('co', a); return a.reshape(-1, 3)[:, 1]
@@ -253,7 +253,7 @@ def toma8(res):
         M0 = L.en_mano(1, .085, .0, .035); st.matrix_world = Matrix.Translation(M0.translation + Vector((-.012, -.01, .055))) @ Matrix.Rotation(math.radians(6 * math.sin(6.283 * .62 * t)), 4, 'Y') @ R4(QE); luz_e.location = M0.translation + Vector((-.10, -.42, .14))
         fl = [c.pon(t) for c in co]; od = sum(x for x, c in zip(fl, co) if c.c[0] < 0); ro = sum(x for x, c in zip(fl, co) if c.c[0] >= 0); dor.data.energy = 170 + 420 * min(od, 1.4); roj.data.energy = 80 + 330 * min(ro, 1.4)
         u = suave(tramo(t, 1.1, 6.6)); mueve_cam(cam, lerp((0, -3.42, 1.60), (0, -4.15, 3.18), u), lerp((0, .3, 1.90), (0, .3, 3.28), u), 34, (0, .3, 1.6)); return k
-    return f, k, 6.1
+    return f, k, 6.3
 
 
 # ── 9 · Felicitación (6.2 s) ─────────────────────────────────────────────────
@@ -273,7 +273,7 @@ def toma9(res):
             pa = [x + .37 * j for x in (.3 + .2 * (j % 3), 2.4 + .23 * (j % 4), 4.6 - .3 * (j % 2))]; A.pon(vida(w, t, j * 1.3, pa), mas(d, (0, 0, z)), g)
         W.pon(dw, gw, kw, (4 + 14 * onda(t, 3, .25), -4 + 4 * onda(t, 5), 8 + 10 * onda(t, 1, .3)), 30 * math.sin(6.283 * 3 * t)); u = sale(tramo(t, 0, 3.2)); so.location = s0 + Vector((0, 0, -30 * (1 - u) + 3 * tramo(t, 2, 6))); sl.data.energy = e0 * (.45 + .55 * u); c_ = suave(tramo(t, 0, 2.8)); ci.pon(0, 1, c_, .72 + .28 * c_, 1.5 + 1.1 * c_)
         viento(t, .9); s = t / 6.2; mueve_cam(cam, lerp((0, -5.32, 1.45), (0, -5.14, 1.45), s), (0, .4, 2.27), 34, (0, .3, 1)); return dict(exp=-.10 + .10 * u)
-    return f, k, 6.2
+    return f, k, 6.3
 
 
 P.TOMAS.update({2: toma2, 3: toma3, 4: toma4, 5: toma5, 6: toma6, 7: toma7, 8: toma8, 9: toma9})
