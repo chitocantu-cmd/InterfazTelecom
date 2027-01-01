@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useDelayRender } from "remotion";
-import { creaShow, Show as S } from "./show";
+import { creaShow, Show as S } from "./escenario";
 import { FPS, H, M, W } from "./util";
 
 const fuente = async (n: string, a: string, p: string) => { const f = new FontFace(n, `url(${staticFile("fuentes/" + a + ".woff2")})`, { weight: p }); await f.load(); document.fonts.add(f); };

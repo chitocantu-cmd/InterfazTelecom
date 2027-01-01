@@ -10,7 +10,7 @@ Felicitación vertical de 22 s (1080×1920, 30 fps) hecha en Remotion con un esc
 | 12–17 | 2027, pirotecnia y confeti · ¡FELIZ AÑO NUEVO! |
 | 17–22 | El caballo sale de la pantalla LED · QUE ESTE 2027 ESTÉ LLENO DE ÉXITO Y GRANDES MOMENTOS |
 
-- `src/util.ts` tiempos clave · `src/show.ts` escenario, luces y cámara · `src/pantalla.ts` contenido LED · `src/textos.ts` tipografía · `src/sistemas.ts` haces, chispas y acabado
+- `src/util.ts` tiempos clave · `src/escenario.ts` escenario, luces y cámara · `src/pantalla.ts` contenido LED · `src/textos.ts` tipografía · `src/sistemas.ts` haces, chispas y acabado
 - `audio/musica.py` tema original sincronizado (120 BPM)
 
 ## Volver a generarlo
