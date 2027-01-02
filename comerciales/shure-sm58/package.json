@@ -1,0 +1,40 @@
+{
+  "name": "shure-sm58",
+  "version": "1.0.0",
+  "description": "Comercial vertical Shure SM58-LC «Este año, hazte escuchar» para Interfaz de Monterrey (Remotion)",
+  "repository": {},
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || ^22.13.0 || >=24"
+  },
+  "private": true,
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "@remotion/fonts": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/zod-types": "4.0.550",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.550",
+    "@types/react": "19.3.0",
+    "@types/web": "0.0.166",
+    "eslint": "10.15.0",
+    "prettier": "3.8.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "dev": "remotion studio",
+    "lint": "tsc",
+    "assets": "python tools/assets/prepare_sm58.py",
+    "audio": "python tools/audio/build_music.py",
+    "render": "remotion render SM58-Enero-2027 out/Interfaz-Shure-SM58-Enero-2027.mp4 --codec=h264 --audio-codec=aac --audio-bitrate=320k --crf=16 --pixel-format=yuv420p",
+    "portada": "remotion still SM58-Enero-2027 out/Interfaz-Shure-SM58-Enero-2027-Portada.png --frame=200"
+  },
+  "allowScripts": {
+    "esbuild": false
+  }
+}

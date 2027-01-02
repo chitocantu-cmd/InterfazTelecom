@@ -1,0 +1,27 @@
+{
+  "pagina_oficial": "https://www.shure.com/es-MX/productos/microfonos/sm58",
+  "consultado": "2027-01-02",
+  "nota": "Imágenes de la biblioteca de producto de Shure enlazadas desde la página oficial del SM58. Se usan sin redibujar, sólo recortadas con su propio canal alfa.",
+  "fotos": {
+    "frente": {
+      "url": "https://products.shureweb.eu/shure_product_db/product_images/files/379/097/f7-/original/b1982c056eb29e6a4f1cb26819c96334.webp",
+      "descripcion": "SM58 de frente, banda SHURE SM58 legible, sin interruptor (SM58-LC)"
+    },
+    "tres_cuartos": {
+      "url": "https://products.shureweb.eu/shure_product_db/product_images/files/44c/ca7/2f-/original/427825b75ff14036f40c30430ce88957.webp",
+      "descripcion": "SM58 en tres cuartos, conector XLR de 3 pines visible"
+    },
+    "rejilla_angulo": {
+      "url": "https://products.shureweb.eu/shure_product_db/product_images/files/e37/b56/4b-/original/fe4017fdce05a9fb00243d33cc5538c0.webp",
+      "descripcion": "SM58 con la rejilla hacia la cámara"
+    },
+    "rejilla_macro": {
+      "url": "https://products.shureweb.eu/shure_product_db/product_main_images/files/f30/85a/97-/original/f1b4256b95855d5ebc920c8b2dc321d7.webp",
+      "descripcion": "Rejilla esférica del SM58 (pieza original) en alta resolución"
+    },
+    "escenario": {
+      "url": "https://products.shureweb.eu/shure_product_db/generic_product_images/files/c7f/ba2/2b-/original/a1628b4bf01dbac651fa86f0b7cfc780.jpg",
+      "descripcion": "Fotografía oficial de uso: mano sosteniendo un SM58 en escenario, contraluz"
+    }
+  }
+}
